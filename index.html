@@ -1,1836 +1,1679 @@
-<!-- EGE YÖREM ŞARKÜTERİ - NİHAİ GİRİŞ, KAYIT, SEPET VE ÖDEME KODU -->
-<style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { margin: 0; padding: 0; }
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ege Yörem Şarküteri | Doğal &amp; Yöresel Lezzetler</title>
+  <meta name="description" content="Ege Yörem Şarküteri - Servi Mahallesi, Kütahya Merkez ve Türkiye geneli yöresel şarküteri, peynir, zeytin, bal ve doğal ürünler." />
 
-  /* Ana Üst Bar */
-  .ege-header-bar {
-    width: 100%;
-    background: #ffffff;
-    border-bottom: 2px solid #C9A86A;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-    padding: 10px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    z-index: 1000;
-  }
+  <!-- Google tag (gtag.js) - G-4EGGB6BSY9 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4EGGB6BSY9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'analytics_storage': 'denied',
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-4EGGB6BSY9', { send_page_view: true });
+  </script>
 
-  .ege-header-left { display: flex; align-items: center; gap: 14px; }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  .hamburger-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px;
-    border-radius: 8px;
-  }
-  .hamburger-btn svg { width: 24px; height: 24px; fill: #111111; }
+  <style>
+    :root {
+      --altin: #C9A86A;
+      --altin-koyu: #9E7B3E;
+      --koyu: #111111;
+      --metin: #222222;
+      --pasif: #666666;
+      --zemin: #FAF8F5;
+      --kart: #FFFFFF;
+      --sinir: #EAE2D3;
+      --yesil: #2E7D32;
+      --turuncu: #F27A1A;
+    }
 
-  .ege-mini-logo {
-    font-size: 17px;
-    font-weight: 900;
-    color: #111111;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    line-height: 1.1;
-  }
-  .ege-mini-logo span { color: #C9A86A; display: block; font-size: 13px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--zemin);
+      color: var(--metin);
+      line-height: 1.55;
+    }
 
-  .ege-header-right { display: flex; align-items: center; gap: 10px; }
+    /* ÜST BAR */
+    .ege-header-bar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--altin);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      gap: 10px;
+    }
+    .ege-header-left { display: flex; align-items: center; gap: 12px; }
+    .hamburger-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .hamburger-btn svg { width: 24px; height: 24px; fill: var(--koyu); }
+    .ege-mini-logo {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--koyu);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+    .ege-mini-logo span { color: var(--altin-koyu); display: block; font-size: 11.5px; letter-spacing: 0.4px; }
 
-  .ege-svg-btn {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px;
-    border-radius: 50%;
-  }
-  .ege-svg-btn svg { width: 22px; height: 22px; fill: #222222; }
+    .ege-header-right { display: flex; align-items: center; gap: 8px; }
+    .ege-svg-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+      border-radius: 50%;
+    }
+    .ege-svg-btn:hover { background: #f4efe6; }
+    .ege-svg-btn svg { width: 21px; height: 21px; fill: #222; }
 
-  .ege-gemini-btn {
-    background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%);
-    border: 1px solid #C9A86A;
-    color: #C9A86A;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-  }
-  .ege-gemini-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .ege-gemini-btn {
+      background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%);
+      border: 1px solid var(--altin);
+      color: var(--altin);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .ege-gemini-btn svg { width: 15px; height: 15px; fill: currentColor; }
 
-  .ege-header-sepet-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: #111111;
-    color: #C9A86A;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-weight: 800;
-    font-size: 12.5px;
-    cursor: pointer;
-    border: 1px solid #C9A86A;
-  }
-  .ege-header-sepet-bar svg { width: 18px; height: 18px; fill: currentColor; }
-  .sepet-rozeti-hdr {
-    background: #C9A86A;
-    color: #ffffff;
-    border-radius: 50%;
-    padding: 2px 6px;
-    font-size: 11px;
-    font-weight: 900;
-  }
+    .ege-header-sepet-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--koyu);
+      color: var(--altin);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      border: 1px solid var(--altin);
+    }
+    .ege-header-sepet-bar svg { width: 17px; height: 17px; fill: currentColor; }
+    .sepet-rozeti-hdr {
+      background: var(--altin);
+      color: #fff;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 900;
+    }
 
-  /* Hamburger Yan Panel */
-  .ege-drawer-overlay {
-    position: fixed;
-    top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.55);
-    z-index: 9999;
-    transition: left 0.3s ease;
-  }
-  .ege-drawer-overlay.aktif { left: 0; }
-  .ege-drawer-content {
-    width: 320px;
-    height: 100%;
-    background: #ffffff;
-    border-right: 3px solid #C9A86A;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow-y: auto;
-  }
-  .drawer-kapat-btn { align-self: flex-end; font-size: 26px; background: none; border: none; cursor: pointer; color: #888; }
-  .drawer-menu-list { list-style: none; padding: 0; margin: 15px 0; }
-  .drawer-menu-list li { padding: 9px 0; border-bottom: 1px solid #f2ebdd; }
-  .drawer-menu-list a { text-decoration: none; color: #222; font-weight: 700; font-size: 13.5px; display: block; }
-  .sub-menu { list-style: none; padding-left: 14px; margin-top: 6px; border-left: 2px solid #C9A86A; }
-  .sub-menu li { border: none; padding: 4px 0; }
-  .sub-menu a { font-size: 12px; color: #666; font-weight: 600; }
+    /* ANA SAYFA KAPSAYICI */
+    .ege-main { max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; }
 
-  /* Akıllı Arama Yan Paneli */
-  #aramaYanPanel {
-    position: fixed;
-    top: 0; right: -100%;
-    width: 340px; height: 100%;
-    background: #fff;
-    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
-    z-index: 10000;
-    transition: right 0.3s ease;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-  }
-  #aramaYanPanel.aktif { right: 0; }
-  .arama-kutu-panel { display: flex; gap: 8px; margin: 15px 0; }
-  .arama-input-panel { flex: 1; padding: 10px 14px; border: 1.5px solid #C9A86A; border-radius: 8px; outline: none; font-size: 13.5px; }
-  .arama-sonuc-item { padding: 12px; border-bottom: 1px solid #f0e6d2; margin-bottom: 6px; background: #fdfaf5; border-radius: 6px; }
-  .arama-sonuc-mavi-baslik { color: #0066cc; font-weight: 800; font-size: 14px; text-decoration: none; display: block; cursor: pointer; }
-  .arama-sonuc-mavi-baslik:hover { text-decoration: underline; }
-  .arama-alt-kelime { font-size: 11.5px; color: #666; margin-top: 3px; }
+    /* AKTİF SAYFA BANNERİ (26 SAYFA GEÇİŞİ İÇİN) */
+    .sayfa-ust-serit {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--sinir);
+      border-left: 4px solid var(--altin);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sayfa-ust-serit.aktif { display: flex; }
+    .sayfa-geri-btn {
+      background: var(--koyu);
+      color: var(--altin);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
-  /* Sepet ve Ödeme Modalları */
-  #sepetModalOverlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:99988;overflow-y:auto}
-  #sepetModalOverlay.acik{display:block}
-  #sepetModalKutu{position:relative;background:#fff;width:100%;max-width:600px;margin:30px auto;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
-  .sepet-tablo-satir { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 14px; }
-  .adet-kontrol-grup { display: flex; align-items: center; gap: 8px; background: #f9f9f9; padding: 4px 8px; border-radius: 6px; border: 1.5px solid #ddd; }
-  .adet-btn { background: #fff; border: 1px solid #ccc; width: 24px; height: 24px; border-radius: 4px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    /* MARKA KİMLİĞİ & DİJİTAL MÜHÜR (ZEYTİN AĞACI & YAPAY ZEKÂ) */
+    .marka-vitrin {
+      background: var(--kart);
+      border: 1.5px solid var(--sinir);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
+      margin-bottom: 22px;
+    }
+    .marka-ust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .logo-kart {
+      background: #fff;
+      border: 1px solid #efe7d8;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .logo-kart img {
+      max-width: 100%;
+      max-height: 110px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .dijital-muhur-kutu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      background: linear-gradient(135deg, #fbf8f2 0%, #f4eee1 100%);
+      border: 1px solid #e3d5ba;
+      border-radius: 16px;
+      padding: 16px;
+      align-items: center;
+    }
+    .muhur-gorseller {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .muhur-gorseller img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid #dec9a2;
+      background: #fff;
+    }
+    .qr-kutu {
+      background: #fff;
+      border: 1.5px solid var(--altin);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .qr-kutu img {
+      width: 112px;
+      height: 112px;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      flex-shrink: 0;
+    }
 
-  #odemeOverlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99999;overflow-y:auto}
-  #odemeOverlay.acik{display:block}
-  #odemeModal{position:relative;background:#f5f5f5;width:100%;max-width:500px;margin:0 auto;min-height:100%;}
-  .odeme-header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;position:sticky;top:0;z-index:2}
-  .odeme-kart{background:#fff;border-radius:12px;margin:12px;overflow:hidden;border:1px solid #eee}
-  .odeme-kart-baslik{padding:14px 16px;font-weight:700;font-size:14px;border-bottom:1px solid #f5f5f5;display:flex;justify-content:space-between}
-  .odeme-sec{padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid #f5f5f5}
-  .radio{width:20px;height:20px;border:2px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .radio.secili{border-color:#f27a1a}
-  .radio.secili::after{content:'';width:10px;height:10px;background:#f27a1a;border-radius:50%;display:block}
-  .input{width:100%;padding:12px;border:1.5px solid #e5e5e5;border-radius:8px;margin:6px 0;font-size:14px}
-  .taksit{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-bottom:1px solid #f5f5f5}
-  .taksit.secili{background:#fff7ef}
-  .faturaTip{display:flex;gap:8px;padding:12px 16px}
-  .faturaTip button{flex:1;padding:11px;border:1.5px solid #e5e5e5;border-radius:10px;background:#fafafa;font-weight:800;cursor:pointer}
-  .faturaTip button.active{border-color:#f27a1a;background:#fff7ef;color:#f27a1a}
-  .kvkkBox{display:flex;gap:8px;align-items:flex-start;padding:12px 16px;font-size:12px;color:#333;background:#fff;margin:12px;border-radius:12px;border:1px solid #eee}
+    /* KATEGORİ FİLTRE ÇUBUĞU */
+    .kategori-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+    }
+    .kat-btn {
+      background: #fff;
+      border: 1px solid #ddd2be;
+      color: #333;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .kat-btn.aktif {
+      background: var(--koyu);
+      color: var(--altin);
+      border-color: var(--koyu);
+    }
 
-  /* Ödeme içi Giriş / Misafir Seçenek Alanı */
-  .odeme-hesap-secim{display:flex;gap:8px;padding:12px 16px}
-  .odeme-hesap-btn{flex:1;padding:10px;border:1.5px solid #e5e5e5;border-radius:10px;background:#fafafa;font-weight:800;font-size:12.5px;cursor:pointer;color:#222}
-  .odeme-hesap-btn.aktif{border-color:#f27a1a;background:#fff7ef;color:#f27a1a}
-  .odeme-giris-kutusu{padding:0 16px 14px;display:none}
-  .odeme-giris-kutusu.acik{display:block}
-  .odeme-sifre-sarici{position:relative;margin:6px 0}
-  .odeme-sifre-sarici .input{margin:0;padding-right:42px}
-  .odeme-goz-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;padding:4px;line-height:1}
+    /* ÜRÜN VİTRİN GRİDİ */
+    .urun-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .urun-kart {
+      background: #fff;
+      border: 1.5px solid #ededed;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .urun-kart:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    }
+    .urun-img {
+      width: 100%;
+      height: 165px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #faf6f0;
+    }
+    .urun-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .urun-ad { font-weight: 800; font-size: 14px; margin-top: 10px; color: #111; line-height: 1.25; }
+    .urun-gram { font-size: 11.5px; color: #666; margin-top: 3px; }
+    .urun-eski { color: #999; font-size: 12px; text-decoration: line-through; margin-top: 6px; }
+    .urun-fiyat { color: var(--turuncu); font-weight: 900; font-size: 17px; margin-bottom: 10px; }
+    .urun-btn-yesil {
+      width: 100%;
+      background: #e8f5e9;
+      border: 1.5px solid #4CAF50;
+      color: var(--yesil);
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .urun-btn-yesil.eklendi { background: #4CAF50; color: #fff; }
 
-  /* GİRİŞ / YENİ ÜYELİK MODALI VE UYARI BANTLARI */
-  .ikon-modal-arkaplan{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.75);z-index:99999;justify-content:center;align-items:center;padding:15px;box-sizing:border-box}
-  .ikon-modal-kutu{background:#fff;width:100%;max-width:440px;border-radius:12px;border:1.5px solid #C9A86A;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.35);position:relative}
-  .ikon-modal-kapat{position:absolute;top:10px;right:12px;font-size:22px;font-weight:bold;color:#777;cursor:pointer;z-index:10}
+    /* TAM EKRAN ÜRÜN DETAY POP-UP */
+    #fullPop {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      display: none;
+      flex-direction: column;
+      z-index: 99999;
+      overflow: auto;
+    }
+    #fullTop {
+      position: sticky;
+      top: 0;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      z-index: 2;
+    }
+    #fullTop button {
+      border: 0;
+      background: #111;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    #fullImgWrap {
+      width: 100%;
+      background: #faf6f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    #fullImgWrap img { width: 100%; max-width: 480px; max-height: 50vh; object-fit: contain; border-radius: 16px; }
+    #fullDetay { padding: 16px; max-width: 720px; width: 100%; margin: 0 auto; text-align: left; }
+    #fullDetay h3 { margin: 0 0 6px; font-size: 19px; }
+    #fullDetay .fiyat { color: var(--turuncu); font-weight: 900; font-size: 20px; }
+    #fullTable { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; }
+    #fullTable td { padding: 8px; border-bottom: 1px solid #f0f0f0; }
+    #fullTable td:first-child { font-weight: 800; color: #111; width: 38%; }
 
-  .portal-tablar{display:flex;background:#fff;border-bottom:1.5px solid #C9A86A}
-  .portal-tab{flex:1;padding:12px;text-align:center;font-weight:700;font-size:14px;cursor:pointer;color:#555}
-  .portal-tab.aktif{color:#111;background:#fff;border-bottom:3px solid #C9A86A;font-weight:900}
-  .portal-icerik{padding:20px;display:none;max-height:85vh;overflow-y:auto}
-  .portal-icerik.aktif{display:block}
+    /* ORTA TOAST */
+    #toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.85);
+      background: #fff;
+      border: 2px solid #4CAF50;
+      color: var(--yesil);
+      padding: 16px 24px;
+      border-radius: 16px;
+      font-weight: 900;
+      display: none;
+      z-index: 100000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      align-items: center;
+      gap: 10px;
+    }
+    #toast.show { display: flex; animation: toastIn 0.2s forwards; }
+    @keyframes toastIn { to { transform: translate(-50%, -50%) scale(1); } }
+    #toast .tik2 {
+      width: 28px;
+      height: 28px;
+      background: #4CAF50;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-  .form-row { display: flex; gap: 10px; margin-bottom: 12px; }
-  .form-col { flex: 1; }
-  .input-grup{position:relative; margin-bottom:12px}
-  .input-label{font-size:12px;font-weight:700;color:#333;margin-bottom:4px;display:block}
-  .portal-input{width:100%;padding:10px 36px 10px 12px;background:#fff;border:1.5px solid #ddd;border-radius:6px;font-size:13.5px;outline:none}
-  .portal-input:focus { border-color: #C9A86A; }
+    /* HARİTA & İLETİŞİM BÖLÜMÜ */
+    .harita-bolumu {
+      margin-top: 26px;
+      background: #fff;
+      border: 1.5px solid var(--sinir);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .harita-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .hizli-iletisim-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      color: #fff;
+    }
 
-  .sifre-goz-ikon {
-    position: absolute;
-    right: 10px;
-    top: 28px;
-    cursor: pointer;
-    user-select: none;
-    display: flex;
-    align-items: center;
-  }
-  .sifre-goz-ikon svg { width: 18px; height: 18px; fill: #666; }
+    /* SAYFA İÇERİK PANELLERİ (YASAL / KURUMSAL / SİPARİŞ / DİĞER SAYFALAR) */
+    .sayfa-icerik-kutu {
+      display: none;
+      background: #fff;
+      border: 1.5px solid var(--sinir);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .sayfa-icerik-kutu.aktif { display: block; }
+    .sayfa-icerik-kutu h2 { margin-top: 0; color: var(--koyu); font-size: 20px; }
+    .sayfa-icerik-kutu h3 { color: var(--altin-koyu); font-size: 15px; margin: 16px 0 6px; }
 
-  .portal-buton{width:100%;padding:12px;background:#111;color:#C9A86A;border:none;border-radius:6px;font-weight:800;font-size:14px;cursor:pointer;margin-top:10px;text-transform:uppercase}
-  .portal-buton:hover { background:#222; }
+    /* DRAWER & ARAMA PANELİ */
+    .ege-drawer-overlay {
+      position: fixed;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 9999;
+      transition: left 0.3s ease;
+    }
+    .ege-drawer-overlay.aktif { left: 0; }
+    .ege-drawer-content {
+      width: 320px;
+      max-width: 90vw;
+      height: 100%;
+      background: #fff;
+      border-right: 3px solid var(--altin);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .drawer-kapat-btn { align-self: flex-end; font-size: 26px; background: none; border: none; cursor: pointer; color: #777; }
+    .drawer-menu-list { list-style: none; padding: 0; margin: 12px 0; }
+    .drawer-menu-list li { padding: 8px 0; border-bottom: 1px solid #f2ebdd; }
+    .drawer-menu-list a { text-decoration: none; color: #222; font-weight: 700; font-size: 13px; display: block; cursor: pointer; }
+    .sub-menu { list-style: none; padding-left: 14px; margin-top: 6px; border-left: 2px solid var(--altin); }
+    .sub-menu li { border: none; padding: 4px 0; }
+    .sub-menu a { font-size: 12px; color: #666; font-weight: 600; }
 
-  .google-btn {
-    width: 100%;
-    padding: 11px;
-    background: #fff;
-    color: #444;
-    border: 1.5px solid #ddd;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 13.5px;
-    cursor: pointer;
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
+    #aramaYanPanel {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 340px; max-width: 92vw; height: 100%;
+      background: #fff;
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+      z-index: 10000;
+      transition: right 0.3s ease;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    #aramaYanPanel.aktif { right: 0; }
+    .arama-kutu-panel { display: flex; gap: 8px; margin: 14px 0; }
+    .arama-input-panel { flex: 1; padding: 10px 14px; border: 1.5px solid var(--altin); border-radius: 8px; outline: none; font-size: 13.5px; }
+    .arama-sonuc-item { padding: 10px; border-bottom: 1px solid #f0e6d2; margin-bottom: 6px; background: #fdfaf5; border-radius: 6px; }
+    .arama-sonuc-mavi-baslik { color: #0066cc; font-weight: 800; font-size: 13.5px; text-decoration: none; display: block; cursor: pointer; }
 
-  /* KIRMIZI UYARI BANTI */
-  .giris-uyari-banti {
-    background: #f8d7da;
-    color: #721c24;
-    border: 1px solid #f5c6cb;
-    padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 12.5px;
-    font-weight: 700;
-    margin-bottom: 15px;
-    display: none;
-    text-align: center;
-    line-height: 1.4;
-  }
+    /* SEPET & ÖDEME MODALLARI */
+    #sepetModalOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 99988; overflow-y: auto; }
+    #sepetModalOverlay.acik { display: block; }
+    #sepetModalKutu { position: relative; background: #fff; width: 100%; max-width: 600px; margin: 28px auto; border-radius: 14px; padding: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
+    .sepet-tablo-satir { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 14px; gap: 10px; }
+    .adet-kontrol-grup { display: flex; align-items: center; gap: 8px; background: #f9f9f9; padding: 4px 8px; border-radius: 6px; border: 1.5px solid #ddd; }
+    .adet-btn { background: #fff; border: 1px solid #ccc; width: 24px; height: 24px; border-radius: 4px; font-weight: bold; cursor: pointer; }
 
-  /* GİRİŞ YAPILDI BİLGİ NOTU */
-  .giris-basarili-not {
-    background: #edf7ed;
-    color: #1e4620;
-    border: 1px solid #b7dfb9;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 12.5px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    text-align: center;
-  }
+    #odemeOverlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 99999; overflow-y: auto; }
+    #odemeOverlay.acik { display: block; }
+    #odemeModal { position: relative; background: #f5f5f5; width: 100%; max-width: 500px; margin: 0 auto; min-height: 100%; }
+    .odeme-header { background: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 2; }
+    .odeme-kart { background: #fff; border-radius: 12px; margin: 12px; overflow: hidden; border: 1px solid #eee; }
+    .odeme-kart-baslik { padding: 14px 16px; font-weight: 700; font-size: 14px; border-bottom: 1px solid #f5f5f5; display: flex; justify-content: space-between; }
+    .odeme-sec { padding: 13px 16px; display: flex; align-items: center; gap: 10px; cursor: pointer; border-bottom: 1px solid #f5f5f5; }
+    .radio { width: 20px; height: 20px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .radio.secili { border-color: var(--turuncu); }
+    .radio.secili::after { content: ''; width: 10px; height: 10px; background: var(--turuncu); border-radius: 50%; display: block; }
+    .input { width: 100%; padding: 11px 12px; border: 1.5px solid #e5e5e5; border-radius: 8px; margin: 6px 0; font-size: 14px; }
+    .taksit { padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-bottom: 1px solid #f5f5f5; }
+    .taksit.secili { background: #fff7ef; }
+    .faturaTip { display: flex; gap: 8px; padding: 12px 16px; }
+    .faturaTip button { flex: 1; padding: 10px; border: 1.5px solid #e5e5e5; border-radius: 10px; background: #fafafa; font-weight: 800; cursor: pointer; }
+    .faturaTip button.active { border-color: var(--turuncu); background: #fff7ef; color: var(--turuncu); }
+    .kvkkBox { display: flex; gap: 8px; align-items: flex-start; padding: 12px 16px; font-size: 12px; color: #333; background: #fff; margin: 12px; border-radius: 12px; border: 1px solid #eee; }
 
-  .checkbox-grup { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; color: #444; margin-bottom: 10px; line-height: 1.4; }
-  .checkbox-grup input { margin-top: 2px; }
+    /* GİRİŞ / ÜYELİK MODALI */
+    .ikon-modal-arkaplan { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 99999; justify-content: center; align-items: center; padding: 15px; }
+    .ikon-modal-kutu { background: #fff; width: 100%; max-width: 440px; border-radius: 12px; border: 1.5px solid var(--altin); overflow: hidden; position: relative; }
+    .ikon-modal-kapat { position: absolute; top: 10px; right: 12px; font-size: 22px; font-weight: bold; color: #777; cursor: pointer; z-index: 10; }
+    .portal-tablar { display: flex; background: #fff; border-bottom: 1.5px solid var(--altin); }
+    .portal-tab { flex: 1; padding: 12px; text-align: center; font-weight: 700; font-size: 14px; cursor: pointer; color: #555; }
+    .portal-tab.aktif { color: #111; border-bottom: 3px solid var(--altin); font-weight: 900; }
+    .portal-icerik { padding: 20px; display: none; max-height: 85vh; overflow-y: auto; }
+    .portal-icerik.aktif { display: block; }
+    .input-label { font-size: 12px; font-weight: 700; color: #333; margin-bottom: 4px; display: block; }
+    .portal-input { width: 100%; padding: 10px 12px; background: #fff; border: 1.5px solid #ddd; border-radius: 6px; font-size: 13.5px; margin-bottom: 12px; }
+    .portal-buton { width: 100%; padding: 12px; background: #111; color: var(--altin); border: none; border-radius: 6px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 6px; text-transform: uppercase; }
 
-  /* KART ALTI ÇEREZ DUVARI & AKORDEON STİLLERİ */
-  .vcard-karsilama-alani { max-width: 650px; margin: 40px auto; padding: 20px; }
-  .vcard-kart { background: #fff; border: 2px solid #C9A86A; border-radius: 14px; padding: 28px; box-shadow: 0 15px 40px rgba(0,0,0,0.12); text-align: center; }
-  #ege-cookie-box { margin-top: 25px; text-align: left; border-top: 2px dashed #C9A86A; padding-top: 20px; }
+    /* FOOTER BİLEŞENLERİ */
+    footer.ege-footer {
+      background: #ffffff;
+      border-top: 2px solid var(--altin);
+      margin-top: 32px;
+      padding: 20px 16px 10px;
+    }
+    .ege-footer-ic { max-width: 1180px; margin: 0 auto; }
+    .accordion-container { max-width: 960px; margin: 0 auto 18px; font-family: 'Libre Baskerville', serif; }
+    .accordion-item { background: #fff; border-bottom: 1px solid #e6e0d4; margin-bottom: 4px; }
+    .accordion-header {
+      background: #fff;
+      color: #111;
+      padding: 13px 16px;
+      width: 100%;
+      border: none;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .accordion-header::after { content: '+'; font-size: 16px; }
+    .accordion-item.active .accordion-header::after { content: '-'; }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #fff; padding: 0 16px; }
+    .accordion-content ul { list-style: none; padding: 8px 0; margin: 0; }
+    .accordion-content li { padding: 6px 0; }
+    .accordion-content a { color: #333; text-decoration: none; font-size: 13px; display: block; cursor: pointer; }
+    .accordion-content a:hover { color: #4b5320; }
 
-  .akordeon-icerik { display: none; padding-top: 6px; font-size: 11.5px; color: #666; line-height: 1.4; }
-  .akordeon-baslik { cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: #111; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
-  .akordeon-baslik span.ok { transition: transform 0.3s ease; }
-  .akordeon-baslik.acik span.ok { transform: rotate(180deg); }
+    .ege-sosyal-bant { width: 100%; padding: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+    .ege-sosyal-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; color: #4A4A4A; text-decoration: none; }
+    .ege-sosyal-link:hover { color: var(--altin); }
+    .ege-sosyal-link svg { width: 22px; height: 22px; fill: currentColor; }
 
-  .ege-sw.on { background: #2ec4b6 !important; }
-  .ege-sw.on .ege-dot { left: 22px !important; }
+    .ege-kart-bant { width: 100%; padding: 14px; background: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 20px; border-top: 1px solid #f2ede2; border-bottom: 1px solid #f2ede2; }
+    .ege-kart-ogesi { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 6px; user-select: none; }
+    .kart-visa { font-family: Arial, sans-serif; font-weight: 900; font-style: italic; font-size: 18px; color: #1A1F71; }
+    .kart-mc span { width: 17px; height: 17px; border-radius: 50%; display: inline-block; }
+    .kart-mc .mc-kirmizi { background: #EB001B; }
+    .kart-mc .mc-turuncu { background: #F79E1B; margin-left: -7px; opacity: 0.92; }
+    .kart-troy { font-family: Arial, sans-serif; font-weight: 800; font-size: 16px; color: #1B4B72; }
+    .kart-troy .troy-nokta { color: #00AEEF; }
+    .kart-axess { background: #F6C300; color: #1E1E1E; font-weight: 800; font-size: 12px; padding: 3px 8px; border-radius: 4px; }
+    .kart-world { background: #5B2C82; color: #fff; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+    .kart-maximum { background: #D62872; color: #fff; font-weight: 700; font-style: italic; font-size: 11px; padding: 3px 8px; border-radius: 4px; }
+    .kart-qnb { display: inline-flex; align-items: center; gap: 5px; font-family: Arial, sans-serif; color: #1E2D5A; font-weight: 800; font-size: 12px; }
 
-  /* Kısa Sağ Alt Bildirim Kutusu */
-  #egeToast {
-    visibility: hidden;
-    min-width: 240px;
-    max-width: 340px;
-    background-color: #111111;
-    color: #C9A86A;
-    border: 1px solid #C9A86A;
-    text-align: center;
-    border-radius: 8px;
-    padding: 11px 16px;
-    position: fixed;
-    z-index: 100000;
-    bottom: 22px;
-    right: 22px;
-    font-size: 12.5px;
-    font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
-  }
-  #egeToast.goster { visibility: visible; }
+    .ege-alt-bant { width: 100%; padding: 16px 12px; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; color: #7E7E7E; font-size: 12.5px; }
+    .ege-4k-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: #666; font-weight: 700; }
+    .ege-4k-logo { height: 22px; width: auto; border-radius: 4px; object-fit: contain; vertical-align: middle; }
+    .ege-alt-bant-ikinci { margin-top: 4px; font-size: 11.5px; color: #8E8E8E; }
 
-  @media (max-width: 900px) { .ege-gemini-btn span { display: none; } }
-</style>
+    #egeToast {
+      visibility: hidden;
+      min-width: 240px;
+      background-color: #111;
+      color: var(--altin);
+      border: 1px solid var(--altin);
+      text-align: center;
+      border-radius: 8px;
+      padding: 11px 16px;
+      position: fixed;
+      z-index: 100000;
+      bottom: 22px;
+      right: 22px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    #egeToast.goster { visibility: visible; }
+    @media (max-width: 900px) { .ege-gemini-btn span { display: none; } }
+  </style>
+</head>
+<body>
 
-<!-- HEADER BAR -->
-<div class="ege-header-bar">
-  <div class="ege-header-left">
-    <button class="hamburger-btn" onclick="drawerAc()" title="Menüyü Aç">
-      <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
-    </button>
-    <div class="ege-mini-logo">Ege Yörem <span>Şarküteri</span></div>
-  </div>
-
-  <div class="ege-header-right">
-    <button class="ege-svg-btn" onclick="aramaPanelAc()" title="Ürün Ara">
-      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-    </button>
-
-    <button class="ege-svg-btn" onclick="ikonModalAc()" title="Müşteri Profili">
-      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-    </button>
-
-    <a href="https://gemini.google.com/" target="_blank" class="ege-gemini-btn" title="Ege Yörem Şarküteri Danışmanı Gemini">
-      <svg viewBox="0 0 24 24"><path d="M12 2L9.19 8.63 2 12l7.19 3.37L12 22l2.81-6.63L22 12l-7.19-3.37z"/></svg>
-      <span>Gemini'ye Sor</span>
-    </a>
-
-    <div class="ege-header-sepet-bar" onclick="sepetModalAc()">
-      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
-      <span id="hdrSepetAdet" class="sepet-rozeti-hdr">0</span>
-      <span id="hdrSepetTutar">0 TL</span>
+  <!-- ÜST BAR -->
+  <header class="ege-header-bar">
+    <div class="ege-header-left">
+      <button class="hamburger-btn" onclick="drawerAc()" title="Menüyü Aç" aria-label="Menüyü Aç">
+        <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      </button>
+      <div class="ege-mini-logo" onclick="sayfaAc('ana-sayfa')">Ege Yörem <span>Şarküteri</span></div>
     </div>
-  </div>
-</div>
 
-<!-- KAYIT SONRASI HOŞ GELDİN KARTI VE AKORDEON ÇEREZ DUVARI -->
-<div id="vcardKapsayici" class="vcard-karsilama-alani" style="display:none;">
-  <div class="vcard-kart">
-    <div id="girisDurumNotu" class="giris-basarili-not">✅ Girişiniz yapıldı. Ege Yörem Şarküteri hesabınız aktif.</div>
-    <div style="font-size: 22px; font-weight: 900; color: #111; margin-bottom: 6px;">EGE YÖREM DÜNYASINA HOŞ GELDİNİZ</div>
-    <div style="font-size: 13.5px; color: #C9A86A; font-weight: 800; margin-bottom: 14px;">Ege Yörem Şarküteri Müşteri ve Üyelik Paneli</div>
-    <p style="font-size: 13px; color: #555; line-height: 1.5;">
-      Girişiniz yapıldı! Üyeliğiniz ve aktivasyonunuz başarıyla tamamlandı. Sitemizi güvenle inceleyebilir ve çerez tercihlerinizi yönetebilirsiniz.
-    </p>
+    <div class="ege-header-right">
+      <button class="ege-svg-btn" onclick="aramaPanelAc()" title="Ürün ve Sayfa Ara" aria-label="Ara">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </button>
 
-    <!-- KART ALTI ÇEREZ DUVARI -->
-    <div id="ege-cookie-box" style="border:1.5px solid #C9A86A; border-radius:12px; padding:18px; background:#fff;">
-      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center;">
-        <div style="flex:1; font-size:13.5px; color:#222; text-align:left; line-height:1.4;">🍪 <b>Çerez Deneyimi:</b> Ege Yörem Şarküteri olarak, sizlere daha iyi bir alışveriş deneyimi ve kişiselleştirilmiş hizmet sunabilmek adına sitemizde çerezler kullanılmaktadır. <a href="https://sites.google.com/view/egeyoremsarkuteri/gizlilik-ve-kvkk" target="_blank" style="color:#C9A86A; text-decoration:underline; font-weight:700;">Çerez Politikası</a></div>
-        <div style="display:flex; gap:8px;">
-          <button onclick="cerezTercihBildir('Reddedildi')" style="padding:8px 18px; border-radius:20px; border:1px solid #ccc; background:#fff; cursor:pointer; font-weight:700;">Reddet</button>
-          <button onclick="document.getElementById('ege-ayarlar').style.display='block'" style="padding:8px 18px; border-radius:20px; border:1px solid #ccc; background:#fff; cursor:pointer; font-weight:700;">Ayarlar</button>
-          <button onclick="cerezTercihBildir('Kabul Edildi')" style="padding:8px 18px; border-radius:20px; border:none; background:#111; color:#C9A86A; cursor:pointer; font-weight:800;">Kabul Et</button>
-        </div>
+      <button class="ege-svg-btn" onclick="ikonModalAc()" title="Müşteri Profili" aria-label="Müşteri Profili">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </button>
+
+      <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="ege-gemini-btn" title="Ege Yörem Şarküteri Danışmanı Gemini">
+        <svg viewBox="0 0 24 24"><path d="M12 2L9.19 8.63 2 12l7.19 3.37L12 22l2.81-6.63L22 12l-7.19-3.37z"/></svg>
+        <span>Gemini'ye Sor</span>
+      </a>
+
+      <div class="ege-header-sepet-bar" onclick="sepetModalAc()">
+        <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        <span id="hdrSepetAdet" class="sepet-rozeti-hdr">0</span>
+        <span id="hdrSepetTutar">0 TL</span>
       </div>
+    </div>
+  </header>
 
-      <!-- AKORDEON GİZLİLİK VE ÇEREZ AYARLARI PANELİ -->
-      <div id="ege-ayarlar" style="display:none; margin-top:20px; border-top:1px solid #eee; padding-top:15px; text-align:left;">
-        <h3 style="font-size:16px; margin:0 0 10px 0; color:#111;">Gizlilik ve Çerez Ayarları</h3>
+  <main class="ege-main">
+    <!-- ALT SAYFA GEÇİŞ ŞERİDİ -->
+    <div id="sayfaUstSerit" class="sayfa-ust-serit">
+      <div><strong id="aktifSayfaBaslik">Vitrin</strong></div>
+      <button class="sayfa-geri-btn" onclick="sayfaAc('ana-sayfa')">← Tüm Vitrine Dön</button>
+    </div>
 
-        <div>
-          <div class="akordeon-baslik" onclick="akordeonToggle(this)">
-            <span>▼ Gerekli Çerezler <span style="color:#C9A86A; font-size:11px; margin-left:8px;">Her Zaman Etkin</span></span>
-            <span class="ok">▼</span>
+    <!-- KURUMSAL / YASAL / İŞLEM SAYFALAR KUTUSU -->
+    <section id="sayfaIcerikKutu" class="sayfa-icerik-kutu"></section>
+
+    <!-- ANA VİTRİN BLOĞU -->
+    <div id="anaVitrinBlok">
+      <!-- MARKA KİMLİĞİ & ASIRLIK MİRASIN DİJİTAL MÜHRÜ -->
+      <section class="marka-vitrin" id="bolum-dijital-muhur">
+        <div class="marka-ust-grid">
+          <div class="logo-kart">
+            <img src="https://lh3.googleusercontent.com/d/1TEhjfBokyww8w9zk9ouOosVJn9_YwsiT" alt="Ege Yörem Şarküteri Amblem" onerror="this.style.display='none'" />
+            <div style="font-weight:900;font-size:15px;margin-top:8px;color:#111;">Ege Yörem — ŞARKÜTERİ —</div>
+            <div style="font-size:12px;color:#666;">Servi Mahallesi, Kütahya Merkez • Türkiye Geneli</div>
           </div>
-          <div class="akordeon-icerik">Bu çerezler, web sitemizin çalışması için gereklidir ve sistemlerimizde kapatılamaz.</div>
-        </div>
-
-        <div>
-          <div class="akordeon-baslik" onclick="akordeonToggle(this)">
-            <div style="display:flex; align-items:center; gap:10px; width:100%; justify-content:space-between;">
-              <span>▼ Analitik Çerezler</span>
-              <div class="ege-sw on" data-k="analitik" onclick="event.stopPropagation(); this.classList.toggle('on')" style="width:40px; height:22px; background:#E5E5E5; border-radius:20px; position:relative; cursor:pointer;"><div style="position:absolute; width:18px; height:18px; background:#fff; border-radius:50%; top:2px; left:2px; transition:.3s;" class="ege-dot"></div></div>
+          <div class="logo-kart">
+            <div style="font-weight:900;font-size:15px;color:#111;">Ege Yörem — 4KRSG &amp; 4K Dijital Sistemler</div>
+            <div style="font-size:12.5px;color:#555;margin-top:6px;">
+              Güvenilir üretici tedarikçilerle özel üretim yöresel ürünler; kesintisiz dijital vitrin ve 4K Dijital Sistemler altyapısı.
             </div>
-            <span class="ok" style="margin-left:8px;">▼</span>
           </div>
-          <div class="akordeon-icerik">Ziyaretçi sayıları ve trafik kaynaklarını ölçerek sitemizin performansını artırmamıza yardımcı olur.</div>
         </div>
 
-        <div>
-          <div class="akordeon-baslik" onclick="akordeonToggle(this)">
-            <div style="display:flex; align-items:center; gap:10px; width:100%; justify-content:space-between;">
-              <span>▼ Pazarlama Çerezleri</span>
-              <div class="ege-sw on" data-k="pazarlama" onclick="event.stopPropagation(); this.classList.toggle('on')" style="width:40px; height:22px; background:#E5E5E5; border-radius:20px; position:relative; cursor:pointer;"><div style="position:absolute; width:18px; height:18px; background:#fff; border-radius:50%; top:2px; left:2px; transition:.3s;" class="ege-dot"></div></div>
+        <div class="dijital-muhur-kutu">
+          <div class="muhur-gorseller">
+            <img src="https://drive.google.com/thumbnail?id=1O0LZezGeFEG5oIpAljdp1kFVHAoZPZek&sz=w800" alt="Asırlık Miras Zeytin ve Doğal Lezzetler" />
+            <img src="https://drive.google.com/thumbnail?id=1kSUxNx9JpIgSJ-b4HoovjLXMMfU-fY7b&sz=w800" alt="Ege Yörem Özel Üretim Şarküteri" />
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:800;color:var(--altin-koyu);text-transform:uppercase;letter-spacing:0.6px;">
+              Zeytin Ağacı &amp; Yapay Zekâ Destekli Vitrin
             </div>
-            <span class="ok" style="margin-left:8px;">▼</span>
-          </div>
-          <div class="akordeon-icerik">İlgi alanlarınıza göre size özel reklamlar ve içerikler sunmak amacıyla reklam ortaklarımız tarafından kullanılır.</div>
-        </div>
-
-        <div>
-          <div class="akordeon-baslik" onclick="akordeonToggle(this)">
-            <div style="display:flex; align-items:center; gap:10px; width:100%; justify-content:space-between;">
-              <span>▼ İşlevsel Çerezler</span>
-              <div class="ege-sw on" data-k="islevsel" onclick="event.stopPropagation(); this.classList.toggle('on')" style="width:40px; height:22px; background:#E5E5E5; border-radius:20px; position:relative; cursor:pointer;"><div style="position:absolute; width:18px; height:18px; background:#fff; border-radius:50%; top:2px; left:2px; transition:.3s;" class="ege-dot"></div></div>
+            <h1 style="margin:6px 0 8px;font-size:21px;color:#111;">Asırlık Mirasın Dijital Mührü</h1>
+            <p style="margin:0 0 12px;font-size:13px;color:#444;">
+              Ege'nin köklü zeytin ve mandıra geleneğini modern dijital mühür, yapay zekâ danışmanı ve çok katmanlı kalıcı sepet altyapısıyla buluşturuyoruz.
+            </p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://sites.google.com/view/egeyoremsarkuteri/ana-sayfa" target="_blank" rel="noopener noreferrer" style="background:#111;color:var(--altin);text-decoration:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:800;">Google Sites Vitrin</a>
+              <button type="button" onclick="sayfaAc('v-card-qr-kod-sistemi')" style="background:#fff;color:#111;border:1px solid var(--altin);padding:8px 14px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;">Dijital Mühür &amp; QR Detay</button>
             </div>
-            <span class="ok" style="margin-left:8px;">▼</span>
           </div>
-          <div class="akordeon-icerik">Sitemizde gelişmiş işlevsellik ve kişiselleştirme (tercihlerinizin hatırlanması) sağlamamıza olanak tanır.</div>
         </div>
 
-        <div style="text-align:right; margin-top:15px;"><button onclick="cerezTercihBildir('Ayarlar Kaydedildi')" style="padding:10px 22px; border-radius:20px; border:none; background:#C9A86A; color:#fff; font-weight:600; cursor:pointer;">Kaydet</button></div>
+        <div class="qr-kutu">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fsites.google.com%2Fview%2Fegeyoremsarkuteri%2Fana-sayfa" alt="Ege Yörem Şarküteri QR Kodu" />
+          <div style="flex:1;min-width:220px;">
+            <div style="font-weight:900;font-size:14px;color:#111;">Telefonunuzla Okutun, Hemen Sipariş Verin</div>
+            <div style="font-size:12.5px;color:#555;margin:4px 0 8px;">
+              Karekod bağlantısı: <strong>https://sites.google.com/view/egeyoremsarkuteri/ana-sayfa</strong>
+            </div>
+            <div style="font-size:11.5px;color:#777;">
+              Farklı bir özel QR görseli veya hedef bağlantı isterseniz <code>EGE_INTEGRATION_HUB.qrUrl</code> üzerinden anında değiştirebilirsiniz.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KATEGORİ FİLTRELERİ -->
+      <div class="kategori-bar" id="kategoriBar">
+        <button class="kat-btn aktif" onclick="kategoriFiltrele('Tümü', this)">Tümü</button>
+        <button class="kat-btn" onclick="kategoriFiltrele('Peynir', this)">Peynir Çeşitleri</button>
+        <button class="kat-btn" onclick="kategoriFiltrele('Şarküteri', this)">Şarküteri</button>
+        <button class="kat-btn" onclick="kategoriFiltrele('Zeytin & Yağ', this)">Zeytin &amp; Zeytinyağı</button>
+        <button class="kat-btn" onclick="kategoriFiltrele('Bal & Kuruyemiş', this)">Bal &amp; Kuruyemiş</button>
+      </div>
+
+      <!-- ÜRÜN KATALOG GRİDİ -->
+      <section class="urun-grid" id="grid"></section>
+
+      <!-- HARİTALAR VE NAVİGASYON (KÜTAHYA MERKEZ) -->
+      <section class="harita-bolumu" id="bolum-harita">
+        <h2 style="margin:0 0 12px;font-size:18px;color:#111;">Haritalar ve Navigasyon — Servi Mahallesi, Kütahya Merkez</h2>
+        <div class="harita-grid">
+          <div>
+            <iframe
+              title="Ege Yörem Şarküteri Kütahya Harita"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=29.9650%2C39.4100%2C29.9950%2C39.4300&amp;layer=mapnik&amp;marker=39.4200%2C29.9800"
+              style="width:100%;height:240px;border:1px solid #e2d8c5;border-radius:12px;"
+              loading="lazy"></iframe>
+            <div style="font-size:11.5px;color:#666;margin-top:6px;">
+              Konum: <strong>Servi Mahallesi, Kütahya Merkez</strong> • Türkiye Geneli Kargo &amp; E-Ticaret
+            </div>
+          </div>
+          <div>
+            <a class="hizli-iletisim-btn" style="background:#333;" href="https://www.google.com/maps/search/?api=1&amp;query=Servi+Mahallesi+K%C3%BCtahya+Merkez" target="_blank" rel="noopener noreferrer">
+              📍 Haritalar &amp; Navigasyon (Kütahya)
+            </a>
+            <a class="hizli-iletisim-btn" style="background:#2e7d32;" href="tel:+905358396306">
+              📞 Hemen Ara: +90 535 839 63 06
+            </a>
+            <a class="hizli-iletisim-btn" style="background:#25D366;" href="https://wa.me/905358396306?text=Merhaba%2C%20Ege%20Y%C3%B6rem%20%C5%9Eark%C3%BCteri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+              💬 WhatsApp Business İletişim
+            </a>
+            <a class="hizli-iletisim-btn" style="background:#4b5563;" href="mailto:himmetdemirciel205@gmail.com">
+              ✉️ E-posta Gönder: himmetdemirciel205@gmail.com
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- TAM EKRAN ÜRÜN DETAY POP-UP -->
+  <div id="fullPop">
+    <div id="fullTop">
+      <div style="font-weight:900">Ürün Detayı</div>
+      <button onclick="kapatFull()" aria-label="Kapat">×</button>
+    </div>
+    <div id="fullImgWrap"><img id="fullImg" alt="" /></div>
+    <div id="fullDetay">
+      <h3 id="fullAd"></h3>
+      <div id="fullGram" style="font-size:12px;color:#666"></div>
+      <div id="fullFiyat" class="fiyat"></div>
+      <table id="fullTable"></table>
+      <button id="fullBtn" class="urun-btn-yesil" style="margin-top:14px;padding:14px;font-size:15px">Sepete Ekle</button>
+    </div>
+  </div>
+
+  <!-- ORTA TOAST -->
+  <div id="toast"><div class="tik2">✓</div><div>Sepete Eklendi</div></div>
+
+  <!-- SAĞ ALT TOAST -->
+  <div id="egeToast"></div>
+
+  <!-- HAMBURGER YAN PANEL (26 BAŞLIK) -->
+  <div class="ege-drawer-overlay" id="egeDrawer">
+    <div class="ege-drawer-content">
+      <div>
+        <button class="drawer-kapat-btn" onclick="drawerKapat()">&times;</button>
+        <div style="font-weight:900;font-size:15px;color:var(--altin-koyu);margin-bottom:12px;border-bottom:2px solid var(--altin);padding-bottom:6px;">
+          EGE YÖREM KATEGORİLER &amp; SAYFALAR
+        </div>
+        <ul class="drawer-menu-list" id="egeDrawerList">
+          <li><a href="#ana-sayfa" onclick="sayfaAc('ana-sayfa');return false;">Ana Sayfa</a></li>
+          <li><a href="#urunlerimiz" onclick="sayfaAc('urunlerimiz');return false;">Ürünlerimiz</a></li>
+          <li><a href="#sarkuteri-urunleri" onclick="sayfaAc('sarkuteri-urunleri');return false;">Şarküteri Ürünleri</a></li>
+          <li><a href="#peynir-cesitleri" onclick="sayfaAc('peynir-cesitleri');return false;">Peynir Çeşitleri</a></li>
+          <li><a href="#zeytin-ve-cesitleri" onclick="sayfaAc('zeytin-ve-cesitleri');return false;">Zeytin ve Çeşitleri</a></li>
+          <li><a href="#zeytinyagi" onclick="sayfaAc('zeytinyagi');return false;">Zeytinyağı</a></li>
+          <li><a href="#tereyagi-ve-kaymak" onclick="sayfaAc('tereyagi-ve-kaymak');return false;">Tereyağı ve Kaymak</a></li>
+          <li><a href="#bal-ve-dogal-urunler" onclick="sayfaAc('bal-ve-dogal-urunler');return false;">Bal ve Doğal Ürünler</a></li>
+          <li><a href="#kuruyemis-baharat-ve-temel-gida" onclick="sayfaAc('kuruyemis-baharat-ve-temel-gida');return false;">Kuruyemiş, Baharat ve Temel Gıda</a></li>
+          <li><a href="#v-card-qr-kod-sistemi" onclick="sayfaAc('v-card-qr-kod-sistemi');return false;">V-Card QR Kod Sistemi</a></li>
+          <li><a href="#havale-ve-bildirim-formu" onclick="sayfaAc('havale-ve-bildirim-formu');return false;">Havale &amp; Bildirim Formu</a></li>
+          <li><a href="#kargo-takibi" onclick="sayfaAc('kargo-takibi');return false;">Kargo Takibi</a></li>
+          <li><a href="#siparis-sorgulama" onclick="sayfaAc('siparis-sorgulama');return false;">Sipariş Sorgulama</a></li>
+          <li><a href="#kampanyalar-ve-duyurular" onclick="sayfaAc('kampanyalar-ve-duyurular');return false;">Kampanyalar &amp; Duyurular</a></li>
+          <li><a href="#blog" onclick="sayfaAc('blog');return false;">Blog</a></li>
+          <li><a href="#ssl-guvenli-alisveris" onclick="sayfaAc('ssl-guvenli-alisveris');return false;">SSL Güvenli Alışveriş</a></li>
+          <li><a href="#odeme-ve-guvenlik" onclick="sayfaAc('odeme-ve-guvenlik');return false;">Ödeme ve Güvenlik</a></li>
+          <li><a href="#canli-destek" onclick="sayfaAc('canli-destek');return false;">Canlı Destek</a></li>
+          <li>
+            <a href="#yasal-bilgiler" onclick="sayfaAc('yasal-bilgiler');return false;" style="color:var(--altin-koyu);">📁 Yasal Bilgiler</a>
+            <ul class="sub-menu">
+              <li><a href="#gizlilik-ve-kvkk" onclick="sayfaAc('gizlilik-ve-kvkk');return false;">📄 Gizlilik ve KVKK</a></li>
+              <li><a href="#mesafeli-satis-sozlesmesi" onclick="sayfaAc('mesafeli-satis-sozlesmesi');return false;">📄 Mesafeli Satış Sözleşmesi</a></li>
+              <li><a href="#iptal-ve-iade-kosullari" onclick="sayfaAc('iptal-ve-iade-kosullari');return false;">📄 İptal ve İade Koşulları</a></li>
+            </ul>
+          </li>
+          <li><a href="#hakkimizda" onclick="sayfaAc('hakkimizda');return false;">Hakkımızda</a></li>
+          <li><a href="#neden-ege-yorem" onclick="sayfaAc('neden-ege-yorem');return false;">Neden Ege Yörem</a></li>
+          <li><a href="#siparis-ve-teslimat" onclick="sayfaAc('siparis-ve-teslimat');return false;">Sipariş ve Teslimat</a></li>
+          <li><a href="#sss-sikca-sorulan-sorular" onclick="sayfaAc('sss-sikca-sorulan-sorular');return false;">Sıkça Sorulan Sorular</a></li>
+        </ul>
+      </div>
+      <div style="font-size:11px;color:#888;text-align:center;border-top:1px solid #eee;padding-top:10px;">
+        © 2026 EGE YÖREM ŞARKÜTERİ<br />Powered by 4K Dijital Sistemler
       </div>
     </div>
   </div>
-</div>
 
-<!-- SEPET MODALI -->
-<div id="sepetModalOverlay" onclick="if(event.target==this)sepetModalKapat()">
-  <div id="sepetModalKutu">
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #C9A86A; padding-bottom:10px; margin-bottom:15px;">
-      <b style="font-size:18px; color:#111;">Alışveriş Sepetim (<span id="sepetAdetBaslik">0</span> Ürün)</b>
-      <span onclick="sepetModalKapat()" style="cursor:pointer; font-size:24px; font-weight:bold;">&times;</span>
+  <!-- AKILLI ARAMA PANELİ -->
+  <div id="aramaYanPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <b style="color:var(--altin-koyu);font-size:14px;">SİTE İÇİ SAYFA VE ÜRÜN ARAMA</b>
+      <span onclick="aramaPanelKapat()" style="cursor:pointer;font-size:24px;">&times;</span>
     </div>
-    <div id="sepetUrunTablosu" style="max-height:260px; overflow-y:auto; margin-bottom:15px;"></div>
-    <div style="display:flex; justify-content:space-between; align-items:center; font-size:18px; font-weight:900; border-top:2px solid #eee; padding-top:12px; margin-bottom:20px;">
-      <span>Toplam Tutar:</span>
-      <span id="sepetToplamTutar" style="color:#C9A86A;">0 TL</span>
+    <div class="arama-kutu-panel">
+      <input type="text" id="panelAramaInput" class="arama-input-panel" autocomplete="off" placeholder="Ürün veya sayfa ara (ör: peynir, zeytin, kvkk)..." onkeyup="siteIciSayfadaAra()" />
     </div>
-    <div style="display:flex; gap:10px;">
-      <button onclick="sepetModalKapat()" style="flex:1; background:#f5f5f5; color:#333; border:1px solid #ccc; padding:12px; border-radius:8px; font-weight:800; cursor:pointer;">Alışverişe Devam Et</button>
-      <button onclick="sepettenOdemeGec()" style="flex:1; background:#f27a1a; color:#fff; border:none; padding:12px; border-radius:8px; font-weight:800; cursor:pointer;">Siparişi Tamamla →</button>
+    <div id="aramaSonuclari" style="flex:1;overflow-y:auto;font-size:13px;color:#555;">Aramak istediğiniz kelimeyi yazın...</div>
+  </div>
+
+  <!-- SEPET MODALI -->
+  <div id="sepetModalOverlay" onclick="if(event.target==this)sepetModalKapat()">
+    <div id="sepetModalKutu">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--altin);padding-bottom:10px;margin-bottom:14px;">
+        <b style="font-size:18px;color:#111;">Alışveriş Sepetim (<span id="sepetAdetBaslik">0</span> Ürün)</b>
+        <span onclick="sepetModalKapat()" style="cursor:pointer;font-size:24px;font-weight:bold;">&times;</span>
+      </div>
+      <div id="sepetUrunTablosu" style="max-height:260px;overflow-y:auto;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:900;border-top:2px solid #eee;padding-top:12px;margin-bottom:18px;">
+        <span>Toplam Tutar:</span>
+        <span id="sepetToplamTutar" style="color:var(--altin-koyu);">0 TL</span>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button onclick="sepetModalKapat()" style="flex:1;background:#f5f5f5;color:#333;border:1px solid #ccc;padding:12px;border-radius:8px;font-weight:800;cursor:pointer;">Alışverişe Devam Et</button>
+        <button onclick="sepettenOdemeGec()" style="flex:1;background:var(--turuncu);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:800;cursor:pointer;">Siparişi Tamamla →</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- AKILLI ARAMA YAN PANELİ -->
-<div id="aramaYanPanel">
-  <div style="display:flex; justify-content:space-between; align-items:center;">
-    <b style="color:#C9A86A; font-size:15px;">SİTE İÇİ SAYFA VE ÜRÜN ARAMA</b>
-    <span onclick="aramaPanelKapat()" style="cursor:pointer; font-size:24px;">&times;</span>
-  </div>
-  <div class="arama-kutu-panel">
-    <input type="text" id="panelAramaInput" class="arama-input-panel" autocomplete="off" placeholder="Aramak istediğiniz kelime veya harfi yazın (örn: zeytin, a, z)..." onkeyup="siteIciSayfadaAra()">
-  </div>
-  <div id="aramaSonuclari" style="flex:1; overflow-y:auto; font-size:13px; color:#555;">Aramak istediğiniz kelime veya harfi yukarıya yazın...</div>
-</div>
-
-<!-- HAMBURGER YAN PANEL -->
-<div class="ege-drawer-overlay" id="egeDrawer">
-  <div class="ege-drawer-content">
-    <div>
-      <button class="drawer-kapat-btn" onclick="drawerKapat()">&times;</button>
-      <div style="font-weight: 900; font-size: 15px; color: #C9A86A; margin-bottom: 12px; border-bottom: 2px solid #C9A86A; padding-bottom: 6px;">
-        EGE YÖREM KATEGORİLER
+  <!-- ÖDEME MODALI -->
+  <div id="odemeOverlay" onclick="if(event.target==this)odemeKapat()">
+    <div id="odemeModal">
+      <div class="odeme-header">
+        <span onclick="odemeKapat()" style="font-size:22px;cursor:pointer">✕</span>
+        <b style="font-size:16px">Güvenli Ödeme</b>
+        <div style="font-size:11px;color:#666">🔒 <span style="color:#4CAF50;font-weight:700">SSL secured</span></div>
       </div>
-      <ul class="drawer-menu-list" id="egeDrawerList">
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/ana-sayfa">Ana Sayfa</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/%C3%BCr%C3%BCnlerimiz">Ürünlerimiz</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/%C5%9Fark%C3%BCteri-%C3%BCr%C3%BCnleri">Şarküteri Ürünleri</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/peynir-%C3%A7e%C5%9Fitleri">Peynir Çeşitleri</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/zeytin-ve-%C3%A7e%C5%9Fitleri">Zeytin ve Çeşitleri</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/zeytinya%C4%9Fi">Zeytinyağı</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/tereya%C4%9Fi-ve-kaymak">Tereyağı ve Kaymak</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/bal-ve-do%C4%9Fal-%C3%BCr%C3%BCnler">Bal ve Doğal Ürünler</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/kuruyemi%C5%9F-baharat-ve-temel-gida">Kuruyemiş, Baharat ve Temel Gıda</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/-V-Card-qr-kod-sistemi">V-Card QR Kod Sistemi</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/havale-ve-bildirim-formu">Havale & Bildirim Formu</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/kargo-takibi">Kargo Takibi</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/sipari%C5%9F-sorgulama">Sipariş Sorgulama</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/kampanyalar-ve-duyurular">Kampanyalar & Duyurular</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/blog">Blog</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/ssl-g%C3%BCvenli-al%C4%B1%C5%9Fveri%C5%9F">SSL Güvenli Alışveriş</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/%C3%B6deme-ve-g%C3%BCvenlik">Ödeme ve Güvenlik</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/canl%C4%B1-destek">Canlı Destek</a></li>
 
-        <!-- YASAL BİLGİLER VE 3 LİNKİ (KORUNAN ALAN) -->
-        <li>
-          <a href="https://sites.google.com/view/egeyoremsarkuteri/yasal-bilgiler" style="color:#C9A86A;">📁 Yasal Bilgiler</a>
-          <ul class="sub-menu">
-            <li><a href="https://sites.google.com/view/egeyoremsarkuteri/gizlilik-ve-kvkk">📄 Gizlilik ve KVKK</a></li>
-            <li><a href="https://sites.google.com/view/egeyoremsarkuteri/mesafeli-sat%C4%B1%C5%9F-s%C3%B6zle%C5%9Fmesi">📄 Mesafeli Satış Sözleşmesi</a></li>
-            <li><a href="https://sites.google.com/view/egeyoremsarkuteri/iptal-ve-iade-ko%C5%9Fullar%C4%B1">📄 İptal ve İade Koşulları</a></li>
-          </ul>
-        </li>
-
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/hakk%C4%B1m%C4%B1zda">Hakkımızda</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/neden-ege-y%C3%B6rem">Neden Ege Yörem</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/sipari%C5%9F-ve-teslimat">Sipariş ve Teslimat</a></li>
-        <li><a href="https://sites.google.com/view/egeyoremsarkuteri/sss-s%C4%B1k%C3%A7a-sorulan-sorular">Sıkça Sorulan Sorular</a></li>
-      </ul>
-    </div>
-    <div style="font-size: 11px; color: #888; text-align: center; border-top: 1px solid #eee; padding-top: 10px;">
-      © 2026 EGE YÖREM ŞARKÜTERİ<br>Powered by 4K Digital Sistemler
-    </div>
-  </div>
-</div>
-
-<!-- ÖDEME MODALI -->
-<div id="odemeOverlay" onclick="if(event.target==this)odemeKapat()">
-  <div id="odemeModal">
-    <div class="odeme-header">
-      <span onclick="odemeKapat()" style="font-size:22px;cursor:pointer">✕</span>
-      <b style="font-size:16px">Güvenli Ödeme</b>
-      <div style="font-size:11px;color:#666">🔒 <span style="color:#4CAF50;font-weight:700">SSL secured</span></div>
-    </div>
-
-    <!-- ÜYE GİRİŞİ İLE ÖDE / GİRİŞ YAPMADAN ÖDE SEÇENEĞİ -->
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">Hesap ve Ödeme Tercihi <span id="odemeOturumDurumu" style="font-size:11px;color:#666;font-weight:600;">Misafir Modu</span></div>
-      <div class="odeme-hesap-secim">
-        <button type="button" id="btnOdemeMisafir" class="odeme-hesap-btn aktif" onclick="odemeHesapModuSec('misafir')">Giriş Yapmadan Öde</button>
-        <button type="button" id="btnOdemeGiris" class="odeme-hesap-btn" onclick="odemeHesapModuSec('giris')">Giriş Yap ve Öde</button>
-      </div>
-      <div id="odemeGirisKutusu" class="odeme-giris-kutusu">
-        <input class="input" id="odemeGirisMail" placeholder="Kayıtlı E-posta Adresiniz *">
-        <div class="odeme-sifre-sarici">
-          <input type="password" class="input" id="odemeGirisSifre" placeholder="Şifreniz *">
-          <button type="button" id="btnOdemeSifreGoz" class="odeme-goz-btn" onclick="odemeGirisGozToggle()" aria-label="Şifreyi Göster veya Gizle">👁</button>
+      <div class="odeme-kart">
+        <div class="odeme-kart-baslik">Fatura Bilgileri</div>
+        <div class="faturaTip">
+          <button id="btnBireysel" class="active" onclick="faturaTipSec('bireysel')">Bireysel</button>
+          <button id="btnKurumsal" onclick="faturaTipSec('kurumsal')">Kurumsal</button>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:8px 0 4px;gap:8px;flex-wrap:wrap;">
-          <button type="button" onclick="odemeIcindenGirisYap()" style="background:#111;color:#C9A86A;border:none;padding:8px 14px;border-radius:8px;font-weight:800;cursor:pointer;">Giriş Yap ve Bilgileri Doldur</button>
-          <a href="#" onclick="sifremiUnuttumBilgi(document.getElementById('odemeGirisMail').value); return false;" style="color:#f27a1a;font-weight:700;text-decoration:none;">Şifremi Unuttum</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">Fatura Bilgileri</div>
-      <div class="faturaTip">
-        <button id="btnBireysel" class="active" onclick="faturaTipSec('bireysel')">Bireysel</button>
-        <button id="btnKurumsal" onclick="faturaTipSec('kurumsal')">Kurumsal</button>
-      </div>
-      <div style="padding:0 16px 12px">
-        <input class="input" id="fAdSoyad" placeholder="Ad Soyad *">
-        <input class="input" id="fTc" placeholder="TC Kimlik No *">
-        <div id="kurumsalAlan" style="display:none">
-          <input class="input" id="fFirma" placeholder="Firma Adı *">
-          <input class="input" id="fVergi" placeholder="Vergi No *">
-          <input class="input" id="fVergiDairesi" placeholder="Vergi Dairesi">
-        </div>
-        <input class="input" id="fTelefon" placeholder="Telefon *">
-        <input class="input" id="fEposta" placeholder="E-Fatura E-Posta *">
-        <input class="input" id="fAdres" placeholder="Tam Adres (Mahalle, Sokak, No) *">
-        <div style="display:flex;gap:8px">
-          <input class="input" id="fIl" placeholder="İl *">
-          <input class="input" id="fIlce" placeholder="İlçe *">
-        </div>
-        <input class="input" id="fSiparisNotu" placeholder="Sipariş Notu (Opsiyonel)">
-      </div>
-    </div>
-
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">Kargo Seçimi</div>
-      <div class="odeme-sec" onclick="kargoSec(this,'Yurtiçi')"><div class="radio secili"></div>Yurtiçi Kargo - Ücretsiz</div>
-      <div class="odeme-sec" onclick="kargoSec(this,'Aras')"><div class="radio"></div>Aras Kargo</div>
-      <div class="odeme-sec" onclick="kargoSec(this,'MNG')"><div class="radio"></div>MNG Kargo</div>
-    </div>
-
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">Ödeme Tipi</div>
-      <div class="odeme-sec" onclick="odemeTipSec(this,'Kapıda Ödeme')"><div class="radio secili"></div>Kapıda Ödeme</div>
-      <div class="odeme-sec" onclick="odemeTipSec(this,'Havale')"><div class="radio"></div>Havale / EFT</div>
-      <div class="odeme-sec" onclick="odemeTipSec(this,'Kredi Kartı')"><div class="radio"></div>Kredi Kartı ile Öde</div>
-    </div>
-
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">Ödeme Seçenekleri <span style="font-weight:400;font-size:11px;color:#888">Lütfen ödeme yönteminizi seçin.</span></div>
-      <div class="odeme-sec" onclick="odemeYontemiSec(this,'Banka & Kredi Kartı')"><div class="radio secili"></div><b>Banka & Kredi Kartı ile Öde</b></div>
-      <div class="odeme-sec" onclick="odemeYontemiSec(this,'Alışveriş Kredisi')">
-        <div class="radio"></div>
-        <div><b>Alışveriş Kredisi ile Öde</b><div style="font-size:11px;color:#f27a1a">6 Ay'a varan taksit seçenekleri</div></div>
-        <span style="margin-left:auto;background:#ff4d4d;color:#fff;font-size:10px;padding:4px 8px;border-radius:12px">3 Ay Erteleme</span>
-      </div>
-    </div>
-
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">Kart Bilgileri <span style="color:#f27a1a;font-size:12px">Yeni Kart Kullan</span></div>
-      <div style="padding:12px 16px">
-        <div style="font-size:12px;color:#888;margin-bottom:6px">Kayıtlı Kartlarım</div>
-        <div style="border:1px solid #e5e5e5;border-radius:8px;padding:10px;display:flex;justify-content:space-between;align-items:center;background:#fafafa">
-          <span style="font-size:13px">Ziraat Bankası - 2559</span> <span style="font-size:12px">🏦 VISA</span>
-        </div>
-        <div style="margin-top:12px">
-          <input class="input" id="kartNo" placeholder="Kart Numarası 0000 0000 0000 0000" maxlength="19">
+        <div style="padding:0 16px 12px">
+          <input class="input" id="fAdSoyad" placeholder="Ad Soyad *" />
+          <input class="input" id="fTc" placeholder="TC Kimlik No *" inputmode="numeric" />
+          <div id="kurumsalAlan" style="display:none">
+            <input class="input" id="fFirma" placeholder="Firma Adı *" />
+            <input class="input" id="fVergi" placeholder="Vergi No *" inputmode="numeric" />
+            <input class="input" id="fVergiDairesi" placeholder="Vergi Dairesi" />
+          </div>
+          <input class="input" id="fTelefon" placeholder="Telefon *" inputmode="tel" />
+          <input class="input" id="fEposta" placeholder="E-Fatura E-Posta *" />
+          <input class="input" id="fAdres" placeholder="Tam Adres (Mahalle, Sokak, No) *" />
           <div style="display:flex;gap:8px">
-            <input class="input" id="kartAy" placeholder="AA/YY">
-            <input class="input" id="kartCvc" placeholder="CVC">
+            <input class="input" id="fIl" placeholder="İl *" />
+            <input class="input" id="fIlce" placeholder="İlçe *" />
           </div>
-          <input class="input" id="kartIsim" placeholder="Kart Üzerindeki İsim">
-          <div style="font-size:11px;color:#666;margin-top:6px">🔒 256-bit SSL ile korunuyor • 3D Secure güvencesi</div>
+          <input class="input" id="fSiparisNotu" placeholder="Sipariş Notu (Opsiyonel)" />
         </div>
       </div>
-    </div>
 
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">Taksit Seçenekleri</div>
-      <div id="taksitler"></div>
-    </div>
-
-    <div class="odeme-kart">
-      <div class="odeme-kart-baslik">İndirim Kodları</div>
-      <div style="padding:12px 16px;display:flex;gap:8px">
-        <input class="input" id="indirimKod" style="margin:0" placeholder="İndirim Kodu Gir">
-        <button onclick="indirimUygula()" style="background:#111;color:#fff;border:none;padding:0 16px;border-radius:8px;font-weight:700;cursor:pointer">Uygula</button>
+      <div class="odeme-kart">
+        <div class="odeme-kart-baslik">Kargo Seçimi</div>
+        <div class="odeme-sec" onclick="kargoSec(this,'Yurtiçi Kargo')"><div class="radio secili"></div>Yurtiçi Kargo</div>
+        <div class="odeme-sec" onclick="kargoSec(this,'Aras Kargo')"><div class="radio"></div>Aras Kargo</div>
+        <div class="odeme-sec" onclick="kargoSec(this,'MNG Kargo')"><div class="radio"></div>MNG Kargo</div>
       </div>
-      <div id="indirimDurumMetni" style="padding:0 16px 12px;font-size:12px;color:#2e7d32;font-weight:700;display:none;"></div>
-    </div>
 
-    <div class="kvkkBox"><input type="checkbox" id="kvkkOnay"><label for="kvkkOnay"><b>KVKK ve Açık Rıza *</b> - Kişisel verilerimin işlenmesini ve satış sözleşmesini okudum, onaylıyorum. Faturamın e-postama gönderilmesini kabul ediyorum.</label></div>
-    <div class="kvkkBox"><input type="checkbox" id="adresKaydet"><label for="adresKaydet">Adresimi kaydet, bir sonraki alışverişte kullan.</label></div>
-
-    <div style="height:90px"></div>
-    <div style="position:fixed;bottom:0;left:0;width:100%;max-width:500px;right:0;margin:0 auto;background:#fff;border-top:1px solid #eee;display:flex;z-index:3">
-      <div style="padding:12px 16px;display:flex;align-items:center;gap:6px;border-right:1px solid #eee;background:#f9f9f9">
-        <span style="color:#f27a1a">▼</span><b id="altTutar">0 TL</b>
+      <div class="odeme-kart">
+        <div class="odeme-kart-baslik">Ödeme Tipi</div>
+        <div class="odeme-sec" onclick="odemeTipSec(this,'Kapıda Ödeme')"><div class="radio secili"></div>Kapıda Ödeme</div>
+        <div class="odeme-sec" onclick="odemeTipSec(this,'Havale / EFT')"><div class="radio"></div>Havale / EFT</div>
+        <div class="odeme-sec" onclick="odemeTipSec(this,'Kredi Kartı')"><div class="radio"></div>Kredi Kartı / Sanal POS (iyzico / PayTR Hazır)</div>
       </div>
-      <button onclick="odemeTamamla()" style="flex:1;background:#f27a1a;color:#fff;border:none;padding:14px;font-weight:900;font-size:15px;cursor:pointer">
-        Onayla ve Bitir<br><span style="font-size:11px;font-weight:400">🔒 <span id="altAdet">0</span> Ürün Güvenli Ödeme</span>
-      </button>
+
+      <div class="odeme-kart">
+        <div class="odeme-kart-baslik">Taksit Seçenekleri</div>
+        <div id="taksitler"></div>
+      </div>
+
+      <div class="odeme-kart">
+        <div class="odeme-kart-baslik">İndirim Kodları</div>
+        <div style="padding:12px 16px;display:flex;gap:8px">
+          <input class="input" id="indirimKod" style="margin:0" placeholder="İndirim Kodu (EGE10 / YOREM15)" />
+          <button onclick="indirimUygula()" style="background:#111;color:#fff;border:none;padding:0 16px;border-radius:8px;font-weight:700;cursor:pointer">Uygula</button>
+        </div>
+        <div id="indirimDurumMetni" style="padding:0 16px 12px;font-size:12px;color:#2e7d32;font-weight:700;display:none;"></div>
+      </div>
+
+      <div class="kvkkBox"><input type="checkbox" id="kvkkOnay" /><label for="kvkkOnay"><b>KVKK ve Mesafeli Satış Onayı *</b> - Kişisel verilerimin işlenmesini ve satış koşullarını okudum, onaylıyorum.</label></div>
+
+      <div style="height:82px"></div>
+      <div style="position:fixed;bottom:0;left:0;width:100%;max-width:500px;right:0;margin:0 auto;background:#fff;border-top:1px solid #eee;display:flex;z-index:3">
+        <div style="padding:12px 16px;display:flex;align-items:center;gap:6px;border-right:1px solid #eee;background:#f9f9f9">
+          <b id="altTutar">0 TL</b>
+        </div>
+        <button onclick="odemeTamamla()" style="flex:1;background:var(--turuncu);color:#fff;border:none;padding:14px;font-weight:900;font-size:15px;cursor:pointer">
+          Onayla ve Bitir<br /><span style="font-size:11px;font-weight:400">🔒 <span id="altAdet">0</span> Ürün Güvenli Ödeme</span>
+        </button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- GİRİŞ / YENİ ÜYELİK MODALI -->
-<div class="ikon-modal-arkaplan" id="modalArka">
-  <div class="ikon-modal-kutu">
-    <span class="ikon-modal-kapat" onclick="modalKapat()">&times;</span>
-    <div class="portal-tablar">
-      <div class="portal-tab aktif" id="tabGiris" onclick="sekmeDegis('giris')">Hesabına Giriş Yap</div>
-      <div class="portal-tab" id="tabKayit" onclick="sekmeDegis('kayit')">Yeni Üyelik</div>
-    </div>
-
-    <!-- GİRİŞ YAP FORMU -->
-    <div class="portal-icerik aktif" id="formGiris">
-      <div id="girisUyariBanti" class="giris-uyari-banti">
-        ⚠️ Bu e-posta ile kayıtlı bir hesap bulunamadı. Lütfen önce <a href="#" onclick="sekmeDegis('kayit'); return false;" style="color:#721c24; text-decoration:underline; font-weight:bold;">Yeni Üyelik</a> oluşturun.
+  <!-- GİRİŞ / ÜYELİK MODALI -->
+  <div class="ikon-modal-arkaplan" id="modalArka" onclick="if(event.target==this)modalKapat()">
+    <div class="ikon-modal-kutu">
+      <span class="ikon-modal-kapat" onclick="modalKapat()">&times;</span>
+      <div class="portal-tablar">
+        <div class="portal-tab aktif" id="tabGiris" onclick="sekmeDegis('giris')">Giriş Yap</div>
+        <div class="portal-tab" id="tabKayit" onclick="sekmeDegis('kayit')">Yeni Üyelik</div>
       </div>
-
-      <div class="input-grup">
+      <div class="portal-icerik aktif" id="formGiris">
         <label class="input-label">E-posta</label>
-        <input class="portal-input" id="gMail" placeholder="Örn: isim@adres.com">
+        <input class="portal-input" id="gMail" placeholder="ornek@eposta.com" />
+        <label class="input-label">Şifre</label>
+        <input type="password" class="portal-input" id="gSifre" placeholder="••••••••" />
+        <button class="portal-buton" onclick="girisYapKontrol()">Giriş Yap</button>
       </div>
-      <div class="input-grup">
-        <label class="input-label">Şifren</label>
-        <input type="password" class="portal-input" id="gSifre" placeholder="••••••••">
-        <span class="sifre-goz-ikon" onclick="gozToggle('gSifre', this)">
-          <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-        </span>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; margin-bottom:12px;">
-        <label><input type="checkbox" id="beniHatirlaKutusu"> Beni Hatırla</label>
-        <a href="#" onclick="sifremiUnuttumBilgi(); return false;" style="color:#C9A86A; text-decoration:none; font-weight:700;">Şifremi Unuttum</a>
-      </div>
-
-      <button class="portal-buton" onclick="girisYapKontrol()">Giriş Yap</button>
-
-      <div style="text-align:center; font-size:12.5px; margin-top:14px; color:#555;">
-        veya Henüz hesabın yok mu? <a href="#" onclick="sekmeDegis('kayit'); return false;" style="color:#d9534f; font-weight:800; text-decoration:underline;">Üye Ol</a>
-      </div>
-
-      <button class="google-btn" onclick="googleGirisKontrol()">
-        <svg style="width:18px;height:18px" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-        Google ile Giriş Yap
-      </button>
-    </div>
-
-    <!-- YENİ ÜYELİK FORMU -->
-    <div class="portal-icerik" id="formKayit">
-      <div id="kayitFormAlan">
-        <div class="form-row">
-          <div class="form-col">
-            <label class="input-label">Adın</label>
-            <input class="portal-input" id="kAd" placeholder="Adınız">
-          </div>
-          <div class="form-col">
-            <label class="input-label">Soyadın</label>
-            <input class="portal-input" id="kSoyad" placeholder="Soyadınız">
-          </div>
-        </div>
-        <div class="input-grup">
-          <label class="input-label">E-posta Adresin</label>
-          <input class="portal-input" id="kMail" placeholder="Örn: isim@adres.com">
-        </div>
-        <div class="input-grup">
-          <label class="input-label">Şifren</label>
-          <input type="password" class="portal-input" id="kSifre" placeholder="Şifrenizi belirleyin">
-          <span class="sifre-goz-ikon" onclick="gozToggle('kSifre', this)">
-            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </span>
-        </div>
-        <div class="input-grup">
-          <label class="input-label">Şifren (Tekrar)</label>
-          <input type="password" class="portal-input" id="kSifreTekrar" placeholder="Şifrenizi doğrulayın">
-          <span class="sifre-goz-ikon" onclick="gozToggle('kSifreTekrar', this)">
-            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </span>
-        </div>
-
-        <div class="checkbox-grup">
-          <input type="checkbox" id="iletIzin" checked>
-          <label for="iletIzin">Ege Yörem Şarküteri tarafından kampanya ve tanıtımlara ilişkin tarafıma <b>ticari elektronik ileti</b> gönderilmesine izin veriyorum.</label>
-        </div>
-        <div class="checkbox-grup">
-          <input type="checkbox" id="kvkkIzin" checked>
-          <label for="kvkkIzin"><b>Üyelik Sözleşmesi</b>'ni okudum, onaylıyorum. Kişisel verileriniz KVKK kapsamında işlenmektedir.</label>
-        </div>
-
-        <button class="portal-buton" onclick="kayitOl()">EGE YÖREM'E ÜYE OL</button>
+      <div class="portal-icerik" id="formKayit">
+        <label class="input-label">Ad</label>
+        <input class="portal-input" id="kAd" placeholder="Adınız" />
+        <label class="input-label">Soyad</label>
+        <input class="portal-input" id="kSoyad" placeholder="Soyadınız" />
+        <label class="input-label">E-posta</label>
+        <input class="portal-input" id="kMail" placeholder="ornek@eposta.com" />
+        <label class="input-label">Şifre</label>
+        <input type="password" class="portal-input" id="kSifre" placeholder="Şifreniz" />
+        <button class="portal-buton" onclick="kayitOl()">Üye Ol</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- KISA BİLDİRİM KUTUSU -->
-<div id="egeToast"></div>
+  <!-- FOOTER -->
+  <footer class="ege-footer">
+    <div class="ege-footer-ic">
+      <!-- ÇEREZ TERCİH BARI -->
+      <div id="ege-cookie-box" style="border:1.5px solid var(--altin);border-radius:12px;padding:14px 16px;background:#fff;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
+        <div style="flex:1;min-width:240px;font-size:13px;color:#222;">
+          🍪 <b>Çerez Tercihi:</b> Analitik (<code>G-4EGGB6BSY9</code>) ve deneyimi iyileştiren çerez tercihlerinizi seçebilirsiniz.
+          <a href="#gizlilik-ve-kvkk" onclick="sayfaAc('gizlilik-ve-kvkk');return false;" style="color:var(--altin-koyu);font-weight:700;">KVKK &amp; Çerez Politikası</a>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button onclick="cerezTercihUygula('reddet')" style="padding:8px 16px;border-radius:20px;border:1px solid #ccc;background:#fff;cursor:pointer;font-weight:700;">Reddet</button>
+          <button onclick="cerezTercihUygula('kabul')" style="padding:8px 16px;border-radius:20px;border:none;background:#111;color:var(--altin);cursor:pointer;font-weight:800;">Kabul Et</button>
+        </div>
+      </div>
 
-<script>
-  /* 0. TÜM EGE YÖREM SAYFA LİNKLERİ VE KİMLİKLERİ (SEPET VE ÖDEME SİSTEMİNE TANIMLI) */
-  var EGE_SAYFA_HARITASI = {
-    anaSayfa: { id: 'ana-sayfa', baslik: 'Ana Sayfa', url: 'https://sites.google.com/view/egeyoremsarkuteri/ana-sayfa' },
-    urunlerimiz: { id: 'urunlerimiz', baslik: 'Ürünlerimiz', url: 'https://sites.google.com/view/egeyoremsarkuteri/%C3%BCr%C3%BCnlerimiz' },
-    sarkuteri: { id: 'sarkuteri-urunleri', baslik: 'Şarküteri Ürünleri', url: 'https://sites.google.com/view/egeyoremsarkuteri/%C5%9Fark%C3%BCteri-%C3%BCr%C3%BCnleri' },
-    peynir: { id: 'peynir-cesitleri', baslik: 'Peynir Çeşitleri', url: 'https://sites.google.com/view/egeyoremsarkuteri/peynir-%C3%A7e%C5%9Fitleri' },
-    zeytin: { id: 'zeytin-ve-cesitleri', baslik: 'Zeytin ve Çeşitleri', url: 'https://sites.google.com/view/egeyoremsarkuteri/zeytin-ve-%C3%A7e%C5%9Fitleri' },
-    zeytinyagi: { id: 'zeytinyagi', baslik: 'Zeytinyağı', url: 'https://sites.google.com/view/egeyoremsarkuteri/zeytinya%C4%9Fi' },
-    tereyagiKaymak: { id: 'tereyagi-ve-kaymak', baslik: 'Tereyağı ve Kaymak', url: 'https://sites.google.com/view/egeyoremsarkuteri/tereya%C4%9Fi-ve-kaymak' },
-    balDogal: { id: 'bal-ve-dogal-urunler', baslik: 'Bal ve Doğal Ürünler', url: 'https://sites.google.com/view/egeyoremsarkuteri/bal-ve-do%C4%9Fal-%C3%BCr%C3%BCnler' },
-    kuruyemisBaharat: { id: 'kuruyemis-baharat-ve-temel-gida', baslik: 'Kuruyemiş, Baharat ve Temel Gıda', url: 'https://sites.google.com/view/egeyoremsarkuteri/kuruyemi%C5%9F-baharat-ve-temel-gida' },
-    vcardQr: { id: 'v-card-qr-kod-sistemi', baslik: 'V-Card QR Kod Sistemi', url: 'https://sites.google.com/view/egeyoremsarkuteri/-V-Card-qr-kod-sistemi' },
-    havaleBildirim: { id: 'havale-ve-bildirim-formu', baslik: 'Havale & Bildirim Formu', url: 'https://sites.google.com/view/egeyoremsarkuteri/havale-ve-bildirim-formu' },
-    kargoTakibi: { id: 'kargo-takibi', baslik: 'Kargo Takibi', url: 'https://sites.google.com/view/egeyoremsarkuteri/kargo-takibi' },
-    siparisSorgulama: { id: 'siparis-sorgulama', baslik: 'Sipariş Sorgulama', url: 'https://sites.google.com/view/egeyoremsarkuteri/sipari%C5%9F-sorgulama' },
-    kampanyalar: { id: 'kampanyalar-ve-duyurular', baslik: 'Kampanyalar & Duyurular', url: 'https://sites.google.com/view/egeyoremsarkuteri/kampanyalar-ve-duyurular' },
-    blog: { id: 'blog', baslik: 'Blog', url: 'https://sites.google.com/view/egeyoremsarkuteri/blog' },
-    sslGuvenli: { id: 'ssl-guvenli-alisveris', baslik: 'SSL Güvenli Alışveriş', url: 'https://sites.google.com/view/egeyoremsarkuteri/ssl-g%C3%BCvenli-al%C4%B1%C5%9Fveri%C5%9F' },
-    odemeGuvenlik: { id: 'odeme-ve-guvenlik', baslik: 'Ödeme ve Güvenlik', url: 'https://sites.google.com/view/egeyoremsarkuteri/%C3%B6deme-ve-g%C3%BCvenlik' },
-    canliDestek: { id: 'canli-destek', baslik: 'Canlı Destek', url: 'https://sites.google.com/view/egeyoremsarkuteri/canl%C4%B1-destek' },
-    yasalBilgiler: { id: 'yasal-bilgiler', baslik: 'Yasal Bilgiler', url: 'https://sites.google.com/view/egeyoremsarkuteri/yasal-bilgiler' },
-    gizlilikKvkk: { id: 'gizlilik-ve-kvkk', baslik: 'Gizlilik ve KVKK', url: 'https://sites.google.com/view/egeyoremsarkuteri/gizlilik-ve-kvkk' },
-    mesafeliSatis: { id: 'mesafeli-satis-sozlesmesi', baslik: 'Mesafeli Satış Sözleşmesi', url: 'https://sites.google.com/view/egeyoremsarkuteri/mesafeli-sat%C4%B1%C5%9F-s%C3%B6zle%C5%9Fmesi' },
-    iptalIade: { id: 'iptal-ve-iade-kosullari', baslik: 'İptal ve İade Koşulları', url: 'https://sites.google.com/view/egeyoremsarkuteri/iptal-ve-iade-ko%C5%9Fullar%C4%B1' },
-    hakkimizda: { id: 'hakkimizda', baslik: 'Hakkımızda', url: 'https://sites.google.com/view/egeyoremsarkuteri/hakk%C4%B1m%C4%B1zda' },
-    nedenEgeYorem: { id: 'neden-ege-yorem', baslik: 'Neden Ege Yörem', url: 'https://sites.google.com/view/egeyoremsarkuteri/neden-ege-y%C3%B6rem' },
-    siparisTeslimat: { id: 'siparis-ve-teslimat', baslik: 'Sipariş ve Teslimat', url: 'https://sites.google.com/view/egeyoremsarkuteri/sipari%C5%9F-ve-teslimat' },
-    sss: { id: 'sss-sikca-sorulan-sorular', baslik: 'Sıkça Sorulan Sorular', url: 'https://sites.google.com/view/egeyoremsarkuteri/sss-s%C4%B1k%C3%A7a-sorulan-sorular' }
-  };
+      <!-- AKORDEON KURUMSAL & YASAL MENÜ -->
+      <div class="accordion-container">
+        <div class="accordion-item">
+          <button class="accordion-header" type="button">KURUMSAL</button>
+          <div class="accordion-content">
+            <ul>
+              <li><a onclick="sayfaAc('hakkimizda')">Hakkımızda</a></li>
+              <li><a onclick="sayfaAc('neden-ege-yorem')">Neden Ege Yörem</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" type="button">SİPARİŞ VE DESTEK</button>
+          <div class="accordion-content">
+            <ul>
+              <li><a onclick="sayfaAc('siparis-ve-teslimat')">Sipariş ve Teslimat</a></li>
+              <li><a onclick="sayfaAc('kargo-takibi')">Kargo Takibi</a></li>
+              <li><a onclick="sayfaAc('siparis-sorgulama')">Sipariş Sorgulama</a></li>
+              <li><a onclick="sayfaAc('sss-sikca-sorulan-sorular')">Sıkça Sorulan Sorular</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" type="button">YASAL BİLGİLER</button>
+          <div class="accordion-content">
+            <ul>
+              <li><a onclick="sayfaAc('gizlilik-ve-kvkk')">Gizlilik ve KVKK</a></li>
+              <li><a onclick="sayfaAc('mesafeli-satis-sozlesmesi')">Mesafeli Satış Sözleşmesi</a></li>
+              <li><a onclick="sayfaAc('iptal-ve-iade-kosullari')">İptal ve İade Koşulları</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header" type="button">ÖDEME VE GÜVENLİK</button>
+          <div class="accordion-content">
+            <ul>
+              <li><a onclick="sayfaAc('odeme-ve-guvenlik')">Ödeme ve Güvenlik</a></li>
+              <li><a onclick="sayfaAc('ssl-guvenli-alisveris')">SSL Güvenli Alışveriş</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-  window.EGE_SAYFA_HARITASI = EGE_SAYFA_HARITASI;
+      <!-- SOSYAL VE İLETİŞİM BANDI -->
+      <div class="ege-sosyal-bant" aria-label="Sosyal Medya ve İletişim">
+        <a href="https://www.facebook.com/share/19mZoZ4vd5/" target="_blank" rel="noopener noreferrer" class="ege-sosyal-link" title="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@himmetdemirciel" target="_blank" rel="noopener noreferrer" class="ege-sosyal-link" title="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://wa.me/905358396306" target="_blank" rel="noopener noreferrer" class="ege-sosyal-link" title="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.763.46 3.483 1.334 5L2 22l5.156-1.352c1.469.801 3.125 1.221 4.875 1.221 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.172c-.242.68-1.406 1.305-1.93 1.383-.5.078-1.133.109-1.828-.109-.422-.133-.961-.313-1.656-.609-2.906-1.25-4.805-4.18-4.953-4.375-.148-.195-1.18-1.57-1.18-2.992s.75-2.125 1.016-2.414c.266-.289.578-.359.773-.359s.391.008.563.016c.18.008.422-.07.664.508.242.578.828 2.016.898 2.164.078.148.125.32.031.516-.094.195-.141.32-.281.492-.141.172-.297.383-.422.516-.141.148-.289.313-.125.609.164.297.727 1.195 1.563 1.938 1.078.961 1.984 1.258 2.281 1.398.297.141.469.117.641-.07.172-.188.742-.867.938-1.164.195-.297.391-.25.664-.148.273.102 1.727.813 2.023.961.297.148.492.219.563.344.078.125.078.719-.164 1.398z"/></svg>
+        </a>
+        <a href="mailto:himmetdemirciel205@gmail.com" class="ege-sosyal-link" title="E-posta">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+      </div>
 
-  /* 1. TEK ANAHTARLA AKTİFLEŞEN ÖDEME SAĞLAYICI AYARLARI (iyzico / PayTR / Easyio / Payzel) */
-  var EGE_PAYMENT_CONFIG = {
-    provider: '', // 'iyzico' | 'paytr' | 'easyio' | 'payzel'
-    apiKey: '',
-    apiSecret: '',
-    easyioApiKey: '',
-    payzelApiKey: '',
-    sandboxMode: true,
-    sepetiSiparisSonrasiTemizle: false,
-    sayfaHaritasi: EGE_SAYFA_HARITASI
-  };
+      <!-- BANKA VE ÖDEME KARTLARI BANDI -->
+      <div class="ege-kart-bant" aria-label="Desteklenen Banka ve Ödeme Kartları">
+        <div class="ege-kart-ogesi"><span class="kart-visa">VISA</span></div>
+        <div class="ege-kart-ogesi"><span class="kart-mc"><span class="mc-kirmizi"></span><span class="mc-turuncu"></span></span></div>
+        <div class="ege-kart-ogesi"><span class="kart-troy">troy<span class="troy-nokta">.</span></span></div>
+        <div class="ege-kart-ogesi"><span class="kart-axess">Axess</span></div>
+        <div class="ege-kart-ogesi"><span class="kart-world">WORLD</span></div>
+        <div class="ege-kart-ogesi"><span class="kart-maximum">maximum</span></div>
+        <div class="ege-kart-ogesi"><span class="kart-qnb">QNB FİNANSBANK</span></div>
+      </div>
 
-  function odemeSaglayiciHazirla(siparisOzeti) {
-    var aktifSaglayici = (EGE_PAYMENT_CONFIG.provider || '').toLowerCase();
-    var aktifAnahtar = EGE_PAYMENT_CONFIG.apiKey || EGE_PAYMENT_CONFIG.easyioApiKey || EGE_PAYMENT_CONFIG.payzelApiKey || '';
-    if (!aktifAnahtar) {
-      return { aktif: false, saglayici: aktifSaglayici || 'whatsapp', anahtarVar: false };
-    }
-    return {
-      aktif: true,
-      saglayici: aktifSaglayici || 'api',
-      anahtarVar: true,
-      sandbox: !!EGE_PAYMENT_CONFIG.sandboxMode,
-      tutar: siparisOzeti.tutar
-    };
-  }
+      <!-- 4K-DS ALT BANT İMZA -->
+      <div class="ege-alt-bant">
+        <div class="ege-alt-bant-satir">
+          <a href="https://www.facebook.com/share/p/1CTNfDEkpa/" target="_blank" rel="noopener noreferrer" class="ege-4k-link">
+            <img src="https://lh3.googleusercontent.com/d/1TEhjfBokyww8w9zk9ouOosVJn9_YwsiT" alt="4K-DS Logo" class="ege-4k-logo" onerror="this.style.display='none'" />
+            <span>4K-DS</span>
+          </a>
+          <span>güvencesiyle</span>
+          <span><strong>4K Dijital Sistemler</strong> tarafından oluşturulmuştur. Her hakkı saklıdır.</span>
+        </div>
+        <div class="ege-alt-bant-ikinci">&copy; 2026 Powered by 4K</div>
+      </div>
+    </div>
+  </footer>
 
-  var _egeToastTimer = null;
-  function egeBildirimGoster(mesaj) {
-    var toast = document.getElementById('egeToast');
-    if (!toast) return;
-    toast.innerText = mesaj;
-    toast.classList.add('goster');
-    if (_egeToastTimer) clearTimeout(_egeToastTimer);
-    _egeToastTimer = setTimeout(function() {
-      toast.classList.remove('goster');
-    }, 2600);
-  }
-
-  function girisYapildiNotunuGuncelle(adSoyadOrMail) {
-    var notEl = document.getElementById('girisDurumNotu');
-    if (notEl) {
-      notEl.innerText = '✅ Girişiniz yapıldı' + (adSoyadOrMail ? ' (' + adSoyadOrMail + ')' : '') + '. Ege Yörem Şarküteri hesabınız aktif.';
-    }
-    var durumEl = document.getElementById('odemeOturumDurumu');
-    if (durumEl) {
-      durumEl.innerText = adSoyadOrMail ? ('Giriş Yapıldı: ' + adSoyadOrMail) : 'Giriş Yapıldı';
-      durumEl.style.color = '#2e7d32';
-    }
-  }
-
-  /* Göz İkonu Toggle Fonksiyonu */
-  function gozToggle(id, el) {
-    var input = document.getElementById(id);
-    if (input.type === "password") {
-      input.type = "text";
-      el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.17c0-1.66-1.34-3-3-3l-.17.02z"/></svg>';
-    } else {
-      input.type = "password";
-      el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
-    }
-  }
-
-  /* Ödeme içi Şifre Göz İkonu Toggle */
-  function odemeGirisGozToggle() {
-    var inp = document.getElementById('odemeGirisSifre');
-    var btn = document.getElementById('btnOdemeSifreGoz');
-    if (!inp) return;
-    if (inp.type === 'password') {
-      inp.type = 'text';
-      if (btn) btn.innerText = '🙈';
-    } else {
-      inp.type = 'password';
-      if (btn) btn.innerText = '👁';
-    }
-  }
-
-  /* Çerez Akordeon Açma / Kapama Fonksiyonu */
-  function akordeonToggle(el) {
-    el.classList.toggle('acik');
-    var icerik = el.nextElementSibling;
-    if (icerik.style.display === "block") {
-      icerik.style.display = "none";
-    } else {
-      icerik.style.display = "block";
-    }
-  }
-
-  function drawerAc() {
-    var d = document.getElementById('egeDrawer');
-    if (d) d.classList.add('aktif');
-    menuLinkleriniSenkronla();
-  }
-  function drawerKapat() {
-    var d = document.getElementById('egeDrawer');
-    if (d) d.classList.remove('aktif');
-  }
-  function aramaPanelAc() {
-    var p = document.getElementById('aramaYanPanel');
-    if (p) p.classList.add('aktif');
-    menuLinkleriniSenkronla();
-    var inp = document.getElementById('panelAramaInput');
-    if (inp) inp.focus();
-  }
-  function aramaPanelKapat() {
-    var p = document.getElementById('aramaYanPanel');
-    if (p) p.classList.remove('aktif');
-  }
-
-  function panelleriSifirla() {
-    drawerKapat();
-    aramaPanelKapat();
-  }
-
-  function ikonModalAc(){ document.getElementById('modalArka').style.display='flex'; }
-  function modalKapat(){ document.getElementById('modalArka').style.display='none'; document.getElementById('girisUyariBanti').style.display='none'; }
-
-  function sekmeDegis(t) {
-    document.getElementById('tabGiris').classList.toggle('aktif', t === 'giris');
-    document.getElementById('tabKayit').classList.toggle('aktif', t === 'kayit');
-    document.getElementById('formGiris').classList.toggle('aktif', t === 'giris');
-    document.getElementById('formKayit').classList.toggle('aktif', t === 'kayit');
-    document.getElementById('girisUyariBanti').style.display = 'none';
-  }
-
-  /* ŞİFRE ÖZETLEME VE KULLANICI LİSTESİ YÖNETİMİ */
-  function sifreOzetiOlustur(sifre) {
-    var str = String(sifre || '');
-    var hash = 0;
-    for (var i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i);
-      hash |= 0;
-    }
-    return 'ey_' + Math.abs(hash).toString(36) + '_' + str.length;
-  }
-
-  function uyeleriYaz(liste) {
-    try {
-      localStorage.setItem('ege_kayitli_uyeler_v1', JSON.stringify(liste));
-    } catch (e) {}
-  }
-
-  function uyeleriOku() {
-    var liste = [];
-    try {
-      var raw = localStorage.getItem('ege_kayitli_uyeler_v1');
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) liste = parsed;
-      }
-    } catch (e) {}
-
-    try {
-      var tekProfilRaw = localStorage.getItem('ege_kayitli_profil');
-      var tekMail = localStorage.getItem('ege_kayitli_email');
-      if (tekProfilRaw) {
-        var p = JSON.parse(tekProfilRaw);
-        if (p && p.mail) {
-          var varMi = liste.some(function(u) { return String(u.mail).toLowerCase() === String(p.mail).toLowerCase(); });
-          if (!varMi) liste.push(p);
-        }
-      } else if (tekMail) {
-        var varMi2 = liste.some(function(u) { return String(u.mail).toLowerCase() === String(tekMail).toLowerCase(); });
-        if (!varMi2) liste.push({ mail: tekMail, sifreOzet: '' });
-      }
-    } catch (e) {}
-
-    return liste;
-  }
-
-  function kullaniciBul(mail) {
-    var hedef = String(mail || '').trim().toLowerCase();
-    if (!hedef) return null;
-    var uyeler = uyeleriOku();
-    for (var i = 0; i < uyeler.length; i++) {
-      if (String(uyeler[i].mail || '').toLowerCase() === hedef) {
-        return uyeler[i];
-      }
-    }
-    return null;
-  }
-
-  function sifremiUnuttumBilgi(disMail) {
-    var inpEl = document.getElementById('gMail');
-    var mail = (disMail != null ? String(disMail) : (inpEl ? inpEl.value : '')).trim();
-    if (!mail) {
-      mail = (prompt('Şifre hatırlatma / sıfırlama için kayıtlı e-posta adresinizi girin:') || '').trim();
-      if (!mail) return;
-      if (inpEl) inpEl.value = mail;
-    }
-    var uye = kullaniciBul(mail);
-    if (!uye) {
-      alert('Bu e-posta adresi ile kayıtlı üyelik bulunamadı. Önce Yeni Üyelik oluşturabilirsiniz.');
-      return;
-    }
-    var yeniSifre = prompt('Kayıtlı hesabınız (' + mail + ') için yeni şifrenizi belirleyin (boş bırakırsanız mevcut şifre korunur):');
-    if (yeniSifre && yeniSifre.trim().length >= 4) {
-      var temizSifre = yeniSifre.trim();
-      var guncelListe = uyeleriOku().map(function(u) {
-        if (String(u.mail || '').toLowerCase() === mail.toLowerCase()) {
-          u.sifreOzet = sifreOzetiOlustur(temizSifre);
-          u.sifreGuncellemeTarihi = new Date().toLocaleString('tr-TR');
-        }
-        return u;
-      });
-      uyeleriYaz(guncelListe);
-      kayitBilgisiniEpostayaGonder({
-        _subject: 'Şifre Sıfırlama / Güncelleme - Ege Yörem Şarküteri',
-        Islem: 'Şifre Güncellendi',
-        Ad: uye.ad || '-',
-        Soyad: uye.soyad || '-',
-        Eposta: uye.mail,
-        Tarih: new Date().toLocaleString('tr-TR')
-      });
-      alert('Şifreniz güncellendi! Yeni şifrenizle giriş yapabilirsiniz.');
-      egeBildirimGoster('Şifreniz güncellendi.');
-    } else {
-      kayitBilgisiniEpostayaGonder({
-        _subject: 'Şifre Hatırlatma Talebi - Ege Yörem Şarküteri',
-        Islem: 'Şifremi Unuttum Hatırlatma',
-        Ad: uye.ad || '-',
-        Soyad: uye.soyad || '-',
-        Eposta: uye.mail,
-        Tarih: new Date().toLocaleString('tr-TR')
-      });
-      alert('Kayıtlı e-posta adresiniz (' + mail + ') doğrulandı ve bildirim gönderildi. Yeni şifre belirlemek için en az 4 karakter girin.');
-    }
-  }
-
-  /* GİRİŞ YAP KONTROLÜ */
-  function girisYapKontrol() {
-    var mail = document.getElementById('gMail').value.trim();
-    var sifre = document.getElementById('gSifre').value.trim();
-    var uyariBanti = document.getElementById('girisUyariBanti');
-
-    if (!mail || !sifre) {
-      alert('Lütfen e-posta ve şifrenizi giriniz.');
-      return;
-    }
-
-    var uye = kullaniciBul(mail);
-    if (!uye) {
-      uyariBanti.innerHTML = '⚠️ Bu e-posta ile kayıtlı bir hesap bulunamadı. Lütfen önce <a href="#" onclick="sekmeDegis(\'kayit\'); return false;" style="color:#721c24; text-decoration:underline; font-weight:bold;">Yeni Üyelik</a> oluşturun.';
-      uyariBanti.style.display = 'block';
-      return;
-    }
-
-    if (uye.sifreOzet && uye.sifreOzet !== sifreOzetiOlustur(sifre)) {
-      uyariBanti.innerHTML = '⚠️ E-posta veya şifre hatalı. Lütfen bilgilerinizi kontrol edip tekrar deneyin.';
-      uyariBanti.style.display = 'block';
-      return;
-    }
-
-    uyariBanti.style.display = 'none';
-    try {
-      localStorage.setItem('ege_aktif_oturum', JSON.stringify({
-        mail: uye.mail,
-        ad: uye.ad || '',
-        soyad: uye.soyad || '',
-        girisTarihi: new Date().toISOString()
-      }));
-    } catch (e) {}
-
-    kayitBilgisiniEpostayaGonder({
-      _subject: 'Müşteri Giriş Bildirimi - Ege Yörem Şarküteri',
-      Islem: 'Hesaba Giriş Yapıldı',
-      Ad: uye.ad || '-',
-      Soyad: uye.soyad || '-',
-      Eposta: uye.mail,
-      Tarih: new Date().toLocaleString('tr-TR')
-    });
-
-    faturaBilgileriniOturumdanDoldur(uye);
-    girisYapildiNotunuGuncelle(((uye.ad || '') + ' ' + (uye.soyad || '')).trim() || uye.mail);
-    modalKapat();
-    document.getElementById('vcardKapsayici').style.display = 'block';
-    document.getElementById('vcardKapsayici').scrollIntoView({ behavior: 'smooth' });
-    egeBildirimGoster('Girişiniz yapıldı! Hoş geldiniz' + (uye.ad ? ' ' + uye.ad : '') + '.');
-  }
-
-  /* GOOGLE İLE GİRİŞ KONTROLÜ */
-  function googleGirisKontrol() {
-    var mail = document.getElementById('gMail').value.trim();
-    var uyariBanti = document.getElementById('girisUyariBanti');
-
-    if (!mail) {
-      mail = prompt("Lütfen Google hesabınızın e-posta adresini girin:");
-      if (!mail) return;
-    }
-
-    var uye = kullaniciBul(mail);
-    if (!uye) {
-      uyariBanti.innerHTML = '⚠️ Bu Google hesabı sistemimizde kayıtlı değil. Lütfen önce <a href="#" onclick="sekmeDegis(\'kayit\'); return false;" style="color:#721c24; text-decoration:underline; font-weight:bold;">Yeni Üyelik</a> oluşturun.';
-      uyariBanti.style.display = 'block';
-      return;
-    }
-
-    uyariBanti.style.display = 'none';
-    try {
-      localStorage.setItem('ege_aktif_oturum', JSON.stringify({
-        mail: uye.mail,
-        ad: uye.ad || '',
-        soyad: uye.soyad || '',
-        saglayici: 'google',
-        girisTarihi: new Date().toISOString()
-      }));
-    } catch (e) {}
-
-    kayitBilgisiniEpostayaGonder({
-      _subject: 'Google Giriş Bildirimi - Ege Yörem Şarküteri',
-      Islem: 'Google ile Giriş Yapıldı',
-      Ad: uye.ad || '-',
-      Soyad: uye.soyad || '-',
-      Eposta: uye.mail,
-      Tarih: new Date().toLocaleString('tr-TR')
-    });
-
-    faturaBilgileriniOturumdanDoldur(uye);
-    girisYapildiNotunuGuncelle(((uye.ad || '') + ' ' + (uye.soyad || '')).trim() || uye.mail);
-    modalKapat();
-    document.getElementById('vcardKapsayici').style.display = 'block';
-    document.getElementById('vcardKapsayici').scrollIntoView({ behavior: 'smooth' });
-    egeBildirimGoster('Girişiniz yapıldı! Google hesabınız bağlandı.');
-  }
-
-  /* ÖDEME EKRANI İÇİNDE GİRİŞ / MİSAFİR YÖNETİMİ */
-  var odemeHesapModu = 'misafir';
-
-  function faturaBilgileriniOturumdanDoldur(uye) {
-    if (!uye) return;
-    var adSoyadEl = document.getElementById('fAdSoyad');
-    var epostaEl = document.getElementById('fEposta');
-    var tamAd = ((uye.ad || '') + ' ' + (uye.soyad || '')).trim();
-    if (adSoyadEl && tamAd && !adSoyadEl.value.trim()) adSoyadEl.value = tamAd;
-    if (epostaEl && uye.mail && !epostaEl.value.trim()) epostaEl.value = uye.mail;
-  }
-
-  function odemeHesapModuSec(mod) {
-    odemeHesapModu = mod;
-    var btnMisafir = document.getElementById('btnOdemeMisafir');
-    var btnGiris = document.getElementById('btnOdemeGiris');
-    var kutu = document.getElementById('odemeGirisKutusu');
-    var durumEl = document.getElementById('odemeOturumDurumu');
-
-    if (btnMisafir) btnMisafir.classList.toggle('aktif', mod === 'misafir');
-    if (btnGiris) btnGiris.classList.toggle('aktif', mod === 'giris');
-    if (kutu) kutu.classList.toggle('acik', mod === 'giris');
-
-    if (durumEl) {
-      if (mod === 'misafir') {
-        durumEl.innerText = 'Giriş Yapmadan Öde';
-        durumEl.style.color = '#666';
-      } else {
-        durumEl.innerText = 'Giriş Yap ve Öde';
-        durumEl.style.color = '#f27a1a';
-      }
-    }
-  }
-
-  function odemeIcindenGirisYap() {
-    var mailEl = document.getElementById('odemeGirisMail');
-    var sifreEl = document.getElementById('odemeGirisSifre');
-    var mail = mailEl ? mailEl.value.trim() : '';
-    var sifre = sifreEl ? sifreEl.value.trim() : '';
-
-    if (!mail || !sifre) {
-      alert('Lütfen e-posta ve şifrenizi girin veya "Giriş Yapmadan Öde" seçeneğini kullanın.');
-      egeBildirimGoster('E-posta ve şifre gerekli.');
-      return;
-    }
-
-    var uye = kullaniciBul(mail);
-    if (!uye) {
-      var varsayilanAd = mail.split('@')[0] || 'Müşteri';
-      alert('Bu e-posta ile kayıtlı hesap bulunamadı. Girilen e-posta (' + mail + ') fatura alanına aktarıldı; tam üyelik için Yeni Üyelik sekmesini kullanabilirsiniz.');
-      if (document.getElementById('fEposta')) document.getElementById('fEposta').value = mail;
-      if (document.getElementById('fAdSoyad') && !document.getElementById('fAdSoyad').value.trim()) {
-        document.getElementById('fAdSoyad').value = varsayilanAd;
-      }
-      egeBildirimGoster('Kayıtlı hesap bulunamadı; e-posta aktarıldı.');
-      return;
-    }
-
-    if (uye.sifreOzet && uye.sifreOzet !== sifreOzetiOlustur(sifre)) {
-      alert('E-posta veya şifre hatalı.');
-      egeBildirimGoster('Şifre hatalı.');
-      return;
-    }
-
-    try {
-      localStorage.setItem('ege_aktif_oturum', JSON.stringify({
-        mail: uye.mail,
-        ad: uye.ad || '',
-        soyad: uye.soyad || '',
-        girisTarihi: new Date().toISOString()
-      }));
-    } catch (e) {}
-
-    kayitBilgisiniEpostayaGonder({
-      _subject: 'Ödeme Adımında Giriş Bildirimi - Ege Yörem Şarküteri',
-      Islem: 'Ödeme Ekranında Giriş Yapıldı',
-      Ad: uye.ad || '-',
-      Soyad: uye.soyad || '-',
-      Eposta: uye.mail,
-      Tarih: new Date().toLocaleString('tr-TR')
-    });
-
-    faturaBilgileriniOturumdanDoldur(uye);
-    var adSoyadMetni = ((uye.ad || '') + ' ' + (uye.soyad || '')).trim() || uye.mail;
-    girisYapildiNotunuGuncelle(adSoyadMetni);
-    egeBildirimGoster('Giriş yapıldı ve bilgiler dolduruldu.');
-  }
-
-  /* AKILLI ARAMA (TÜM SAYFALAR + KATEGORİ/ÜRÜN GENİŞ EŞLEŞME) */
-  var EGE_ARAMA_EK_KELIMELER = {
-    'ürünlerimiz': 'tüm ürünler şarküteri peynir zeytin zeytinyağı tereyağı kaymak bal doğal ürünler kuruyemiş baharat temel gıda',
-    'şarküteri ürünleri': 'sucuk pastırma kavurma salam sosis jambon füme et şarküteri yöresel lezzetler',
-    'peynir çeşitleri': 'ezine peyniri beyaz peynir kaşar peyniri tulum peyniri lor çökelek mihaliç örgü çeçil peynir',
-    'zeytin ve çeşitleri': 'siyah zeytin yeşil zeytin gemlik zeytini çizik zeytin kırma zeytin sele zeytini kokteyl zeytin',
-    'zeytinyağı': 'sızma zeytinyağı soğuk sıkım natürel sızma erken hasat teneke şişe yağ ege zeytinyağı',
-    'tereyağı ve kaymak': 'köy tereyağı yayık tereyağı manda kaymağı süt kaymağı kahvaltılık tereyağ kaymak',
-    'bal ve doğal ürünler': 'çiçek balı çam balı kestane balı petek bal reçel pekmez tahin doğal ürünler',
-    'kuruyemiş, baharat ve temel gida': 'ceviz badem fındık antep fıstığı leblebi çekirdek kekik pul biber nane sumak kimyon karabiber tarhana bulgur bakliyat kuruyemiş baharat temel gıda'
-  };
-
-  function siteIciSayfadaAra() {
-    var hamKelime = document.getElementById('panelAramaInput').value.trim();
-    var kelime = hamKelime.toLocaleLowerCase('tr');
-    var sonucKutu = document.getElementById('aramaSonuclari');
-    if(!kelime) {
-      sonucKutu.innerHTML = 'Aramak istediğiniz kelime veya harfi yukarıya yazın...';
-      return;
-    }
-
-    var menuOgeleri = document.querySelectorAll('#egeDrawerList li a');
-    var bulunanlar = [];
-    var gorulenLinkler = {};
-
-    menuOgeleri.forEach(function(a) {
-      var baslik = (a.innerText || '').trim();
-      var link = a.getAttribute('data-ege-base-href') || a.getAttribute('href') || '#';
-      var baslikKucuk = baslik.toLocaleLowerCase('tr');
-      var anahtarKey = Object.keys(EGE_ARAMA_EK_KELIMELER).find(function(k) {
-        return baslikKucuk.indexOf(k) !== -1;
-      });
-      var ekMetin = anahtarKey ? EGE_ARAMA_EK_KELIMELER[anahtarKey].toLocaleLowerCase('tr') : '';
-      var tamMetin = baslikKucuk + ' ' + ekMetin;
-
-      if (tamMetin.indexOf(kelime) !== -1) {
-        var eslesenTerimler = [];
-        if (baslikKucuk.indexOf(kelime) !== -1) eslesenTerimler.push(baslik);
-        if (ekMetin) {
-          var parcalar = ekMetin.split(/\s+/);
-          for (var i = 0; i < parcalar.length; i++) {
-            if (parcalar[i].indexOf(kelime) !== -1 && eslesenTerimler.indexOf(parcalar[i]) === -1) {
-              eslesenTerimler.push(parcalar[i]);
-            }
+  <script>
+    /* =========================================================================
+       1. MERKEZİ ENTEGRASYON KÖPRÜLERİ (GA4 / META / AI-MCP / ÖDEME / MESAJLAŞMA)
+       ========================================================================= */
+    var EGE_INTEGRATION_HUB = {
+      gaMeasurementId: 'G-4EGGB6BSY9',
+      qrUrl: 'https://sites.google.com/view/egeyoremsarkuteri/ana-sayfa',
+      payment: {
+        provider: '', // 'iyzico' | 'paytr' | 'easyio' | 'payzel'
+        apiKey: '',
+        apiSecret: '',
+        sandboxMode: true,
+        clearCartAfterOrder: false
+      },
+      messaging: {
+        whatsappNumber: '905358396306',
+        whatsappApiEndpoint: '',
+        twilioWebhookUrl: '',
+        metaPixelId: '',
+        aiMcpEndpoint: ''
+      },
+      trackEvent: function (eventName, params) {
+        var payload = params || {};
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, payload);
           }
-        }
-        var uniqKey = link + '||' + baslik;
-        if (!gorulenLinkler[uniqKey]) {
-          gorulenLinkler[uniqKey] = true;
-          bulunanlar.push({
-            baslik: baslik,
-            link: link,
-            eslesenler: eslesenTerimler.slice(0, 8)
-          });
-        }
-      }
-    });
-
-    if(bulunanlar.length === 0) {
-      sonucKutu.innerHTML = '<div style="padding:15px; color:#888; text-align:center;">Aradığınız kriterde uygun sayfa veya ürün bulunamadı.</div>';
-    } else {
-      var html = '<div style="font-size:12px; color:#666; margin-bottom:10px;">Bulunan ' + bulunanlar.length + ' İlgili Sayfa / Ürün Eşleşmesi ("' + hamKelime + '"):</div>';
-      bulunanlar.forEach(function(item) {
-        var hedefLink = sepetliLinkOlustur(item.link);
-        var altAciklama = item.eslesenler.length > 0
-          ? 'Eşleşenler: ' + item.eslesenler.join(', ')
-          : 'Aranan ifadeyle eşleşen sayfa ("' + hamKelime + '")';
-        html += '<div class="arama-sonuc-item">' +
-                  '<a href="' + hedefLink + '" class="arama-sonuc-mavi-baslik">' + item.baslik + '</a>' +
-                  '<div class="arama-alt-kelime">' + altAciklama + '</div>' +
-                '</div>';
-      });
-      sonucKutu.innerHTML = html;
-      menuLinkleriniSenkronla();
-    }
-  }
-
-  /* STANDART YENİ ÜYELİK KAYDI VE ÇİFT KATMANLI E-POSTA BİLDİRİMİ */
-  var EGE_KAYIT_BILDIRIM_ENDPOINT = 'https://formsubmit.co/ajax/himmetdemirciel205@gmail.com';
-  var EGE_KAYIT_FORM_ENDPOINT = 'https://formsubmit.co/himmetdemirciel205@gmail.com';
-
-  function kayitBilgisiniFormYedegiIleGonder(payload) {
-    try {
-      if (!document.body) return;
-      var form = document.createElement('form');
-      form.method = 'POST';
-      form.action = EGE_KAYIT_FORM_ENDPOINT;
-      form.target = '_blank';
-      form.style.display = 'none';
-
-      Object.keys(payload).forEach(function(key) {
-        var inp = document.createElement('input');
-        inp.type = 'hidden';
-        inp.name = key;
-        inp.value = String(payload[key] == null ? '' : payload[key]);
-        form.appendChild(inp);
-      });
-
-      document.body.appendChild(form);
-      try { form.submit(); } catch (e) {}
-      setTimeout(function() {
-        if (form && form.parentNode) form.parentNode.removeChild(form);
-      }, 2000);
-    } catch (e) {}
-  }
-
-  function kayitBilgisiniEpostayaGonder(payload) {
-    var gonderildi = false;
-    try {
-      if (typeof fetch === 'function') {
-        fetch(EGE_KAYIT_BILDIRIM_ENDPOINT, {
-          method: 'POST',
-          mode: 'cors',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        })
-        .then(function(res) {
-          if (res && res.ok) gonderildi = true;
-        })
-        .catch(function () {
-          if (!gonderildi) kayitBilgisiniFormYedegiIleGonder(payload);
+        } catch (e) {}
+        try {
+          if (this.messaging.aiMcpEndpoint && typeof fetch === 'function') {
+            fetch(this.messaging.aiMcpEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ event: eventName, params: payload, ts: Date.now() })
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      },
+      dispatchOrderNotification: function (orderPayload) {
+        var targets = [this.messaging.whatsappApiEndpoint, this.messaging.twilioWebhookUrl].filter(Boolean);
+        targets.forEach(function (url) {
+          try {
+            if (typeof fetch === 'function') {
+              fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderPayload)
+              }).catch(function () {});
+            }
+          } catch (e) {}
         });
-      } else {
-        kayitBilgisiniFormYedegiIleGonder(payload);
       }
-    } catch (e) {
-      kayitBilgisiniFormYedegiIleGonder(payload);
-    }
-  }
-
-  function kayitOl() {
-    var ad = document.getElementById('kAd').value.trim();
-    var soyad = document.getElementById('kSoyad').value.trim();
-    var mail = document.getElementById('kMail').value.trim();
-    var sifre = document.getElementById('kSifre').value.trim();
-    var sifreTekrar = document.getElementById('kSifreTekrar') ? document.getElementById('kSifreTekrar').value.trim() : sifre;
-    var iletIzin = document.getElementById('iletIzin') && document.getElementById('iletIzin').checked ? 'Evet' : 'Hayır';
-    var kvkkIzin = document.getElementById('kvkkIzin') && document.getElementById('kvkkIzin').checked ? 'Evet' : 'Hayır';
-
-    if (!ad || !soyad || !mail || !sifre) {
-      alert('Lütfen tüm zorunlu alanları eksiksiz doldurunuz.');
-      return;
-    }
-
-    if (sifre !== sifreTekrar) {
-      alert('Şifre ve şifre tekrarı eşleşmiyor.');
-      return;
-    }
-
-    var profilObj = {
-      ad: ad,
-      soyad: soyad,
-      mail: mail,
-      sifreOzet: sifreOzetiOlustur(sifre),
-      iletIzin: iletIzin,
-      kvkkIzin: kvkkIzin,
-      tarih: new Date().toLocaleString('tr-TR')
     };
+    window.EGE_INTEGRATION_HUB = EGE_INTEGRATION_HUB;
 
-    var uyeler = uyeleriOku().filter(function(u) {
-      return String(u.mail || '').toLowerCase() !== mail.toLowerCase();
-    });
-    uyeler.push(profilObj);
+    /* =========================================================================
+       2. DÜZELTİLMİŞ VE 2026 PİYASASINA UYGUN ÜRÜN KATALOĞU
+       ========================================================================= */
+    var EGE_URUN_KATALOGU = [
+      { id: '1NjMAeUJ1Isw-Vt01NY35H933E9Abbpa-', ad: 'Beyaz Peynir 500gr', kategori: 'Peynir', gram: '500gr • Tam Yağlı', eski: 360, fiyat: 295, detay: { 'Menşe': 'Ege / Afyon Bölgesi', 'Üretim': 'Geleneksel salamura olgunlaştırma', 'İçerik': 'İnek sütü, şirden mayası, tuz', 'Alerjen': 'Süt ve süt ürünleri (laktoz)', 'Saklama': '+4°C kendi salamurasında' } },
+      { id: '1RdJdVbobY8ohAYaQH0eCTfP04gs1VcUK', ad: 'Tulum Peyniri 500gr', kategori: 'Peynir', gram: '500gr • Olgunlaşmış', eski: 460, fiyat: 385, detay: { 'Menşe': 'Ege Tulum', 'Üretim': 'Geleneksel olgunlaştırma', 'İçerik': 'İnek ve keçi sütü, maya, tuz', 'Alerjen': 'Süt ve süt ürünleri', 'Saklama': '+4°C serin muhafaza' } },
+      { id: '1CRLfz6vDIvZ6uEg6O-o4GA-04qMbigX0', ad: 'Ezine Peyniri 500gr', kategori: 'Peynir', gram: '500gr • Karışık Süt', eski: 430, fiyat: 365, detay: { 'Menşe': 'Ezine Tipi Ege', 'Üretim': '6 ay olgunlaştırma', 'İçerik': 'Koyun, keçi ve inek sütü', 'Alerjen': 'Süt ve süt ürünleri', 'Saklama': '+4°C' } },
+      { id: '1YDJdSjEzODaXi1_1F9B5R6RgN6gbse6C', ad: 'Beyaz Peynir Krem 500gr', kategori: 'Peynir', gram: '500gr • Kremamsı', eski: 350, fiyat: 290, detay: { 'Menşe': 'Ege', 'Üretim': 'Taze sürülebilir form', 'İçerik': 'İnek sütü, süt kreması, tuz', 'Alerjen': 'Süt ürünleri', 'Saklama': '+4°C' } },
+      { id: '1O0LZezGeFEG5oIpAljdp1kFVHAoZPZek', ad: 'Süzme Peynir 500gr', kategori: 'Peynir', gram: '500gr • Taze Süzme', eski: 340, fiyat: 280, detay: { 'Menşe': 'Ege', 'Üretim': 'Doğal süzme', 'İçerik': 'Pastörize süt, maya, tuz', 'Alerjen': 'Süt ürünleri', 'Saklama': '+4°C' } },
+      { id: '1kSUxNx9JpIgSJ-b4HoovjLXMMfU-fY7b', ad: 'Kangal Sucuk 1Kg', kategori: 'Şarküteri', gram: '1Kg • %100 Dana Eti', eski: 890, fiyat: 740, detay: { 'Menşe': 'Geleneksel Kasap Üretimi', 'Üretim': 'Doğal baharatlı fermente/fırın', 'İçerik': '%100 dana eti, sarımsak, doğal baharat', 'Alerjen': 'Sarımsak / baharat', 'Saklama': '+4°C' } },
+      { id: '17riJ2qLwJPWTxmLAiFOurJuRJMotGVJX', ad: 'Dana Sosis 500gr', kategori: 'Şarküteri', gram: '500gr • %100 Dana Eti', eski: 360, fiyat: 295, detay: { 'Menşe': '%100 Dana', 'Üretim': 'Katkısız, tütsülenmiş', 'İçerik': 'Dana eti, doğal baharat, tuz', 'Alerjen': 'Yok', 'Saklama': '+4°C (açıldıktan sonra 3 gün)' } },
+      { id: '12NGe_i_nWpG4o1UDdQYIS1ylTRJZr9IT', ad: 'Antrikot Pastırma 250gr', kategori: 'Şarküteri', gram: '250gr • Çemenli', eski: 850, fiyat: 690, detay: { 'Menşe': 'Kayseri Usulü Dana Antrikot', 'Üretim': 'Kurutma ve çemenleme', 'İçerik': 'Dana antrikot, çemen, sarımsak, tuz', 'Alerjen': 'Çemen, sarımsak', 'Saklama': '+4°C' } },
+      { id: '1mqCknxjK9WlB73dup4TZs8klh-u5vOZB', ad: 'Dilimli Pastırma 100gr', kategori: 'Şarküteri', gram: '100gr • Dilimli', eski: 380, fiyat: 310, detay: { 'Menşe': 'Dana Pastırma', 'Üretim': 'İnce dilimli, vakumlu', 'İçerik': 'Dana eti, çemen, baharat', 'Alerjen': 'Çemen, sarımsak', 'Saklama': '+4°C' } },
+      { id: '1JoCu2pkmAxBvChWdzmKzE90GHB--RcPj', ad: 'Doğal Siyah Zeytin 500gr', kategori: 'Zeytin & Yağ', gram: '500gr • Gemlik Tipi', eski: 280, fiyat: 230, detay: { 'Menşe': 'Gemlik Tipi Ege', 'Üretim': 'Doğal fermantasyon', 'İçerik': 'Siyah zeytin, su, kaya tuzu', 'Alerjen': 'Yok', 'Saklama': 'Serin ve kuru yer' } },
+      { id: '1FSKH3wgFywpm940xyS2ZXETE_F4zGdPg', ad: 'Az Tuzlu Siyah Zeytin 500gr', kategori: 'Zeytin & Yağ', gram: '500gr • Az Tuzlu', eski: 290, fiyat: 240, detay: { 'Menşe': 'Ege', 'Üretim': 'Az tuzlu sele', 'İçerik': 'Siyah zeytin, az tuz', 'Alerjen': 'Yok', 'Saklama': 'Serin yer' } },
+      { id: '15gG246TbBne31j3ynOqIwSWuRVcgU944', ad: 'Doğal Yeşil Zeytin 500gr', kategori: 'Zeytin & Yağ', gram: '500gr • Kırma', eski: 260, fiyat: 215, detay: { 'Menşe': 'Ege Yeşil Kırma', 'Üretim': 'Kırma zeytin', 'İçerik': 'Yeşil zeytin, tuz, su', 'Alerjen': 'Yok', 'Saklama': 'Serin yer' } },
+      { id: '130bk7Pqg1hls8rjSKSvP5mX5JIKGVUQF', ad: 'Süzme Çiçek Balı 500gr', kategori: 'Bal & Kuruyemiş', gram: '500gr • Doğal', eski: 620, fiyat: 495, detay: { 'Menşe': 'Ege Çiçek Balı', 'Üretim': 'Soğuk süzme', 'İçerik': '%100 doğal çiçek balı', 'Alerjen': 'Bal hassasiyeti olanlar dikkat', 'Saklama': 'Oda sıcaklığı, güneş görmesin' } },
+      { id: '1C93ULrG_On0iXC0K2PHK6SyhBLm-r_N7', ad: 'Ceviz İçi 500gr', kategori: 'Bal & Kuruyemiş', gram: '500gr • Natürel', eski: 640, fiyat: 520, detay: { 'Menşe': 'Yöresel Ceviz', 'Üretim': 'Kabuktan ayıklanmış natürel iç', 'İçerik': '%100 ceviz içi', 'Alerjen': 'Sert kabuklu yemiş (ceviz)', 'Saklama': 'Serin, kuru ve kapalı kapta' } },
+      { id: '1EX2RvRr0shnxuvT0v2Jn7ze61U9syAj7', ad: 'Şarküteri Karışık Sepet', kategori: 'Şarküteri', gram: 'Özel Paket • Seçkin Lezzetler', eski: 1650, fiyat: 1390, detay: { 'Menşe': 'Ege Yörem Özel Seçki', 'Üretim': 'Özenle hazırlanmış karma paket', 'İçerik': 'Peynir, zeytin ve şarküteri seçkisi', 'Alerjen': 'Süt, çemen ve baharat içerebilir', 'Saklama': '+4°C' } }
+    ];
 
-    try {
-      uyeleriYaz(uyeler);
-      localStorage.setItem('ege_kayitli_email', mail);
-      localStorage.setItem('ege_kayitli_profil', JSON.stringify(profilObj));
-      localStorage.setItem('ege_aktif_oturum', JSON.stringify({
-        mail: mail,
-        ad: ad,
-        soyad: soyad,
-        girisTarihi: new Date().toISOString()
-      }));
-    } catch (e) {}
+    var aktifUrun = null;
+    var aktifKategori = 'Tümü';
 
-    kayitBilgisiniEpostayaGonder({
-      _subject: 'Yeni Üyelik Kaydı - Ege Yörem Şarküteri',
-      _template: 'table',
-      Islem: 'Yeni Üyelik Oluşturuldu',
-      Ad: ad,
-      Soyad: soyad,
-      Eposta: mail,
-      Ticari_Ileti_Izni: iletIzin,
-      KVKK_Onayi: kvkkIzin,
-      Kayit_Tarihi: profilObj.tarih
-    });
+    function kategoriFiltrele(kat, btnEl) {
+      aktifKategori = kat;
+      document.querySelectorAll('.kat-btn').forEach(function (b) { b.classList.remove('aktif'); });
+      if (btnEl) btnEl.classList.add('aktif');
+      urunGridCiz();
+    }
 
-    faturaBilgileriniOturumdanDoldur(profilObj);
-    girisYapildiNotunuGuncelle((ad + ' ' + soyad).trim());
-    modalKapat();
-    var vcard = document.getElementById('vcardKapsayici');
-    vcard.style.display = 'block';
-    vcard.scrollIntoView({ behavior: 'smooth' });
-
-    egeBildirimGoster('Girişiniz yapıldı! Tebrikler ' + ad + ', üyeliğiniz tamamlandı.');
-  }
-
-  /* STANDART ÇEREZ TERCİH KAYDI */
-  function cerezTercihBildir(durum) {
-    var anahtarlar = { gerekli: true, analitik: false, pazarlama: false, islevsel: false };
-    try {
-      var swList = document.querySelectorAll('#ege-ayarlar .ege-sw');
-      swList.forEach(function(sw) {
-        var k = sw.getAttribute('data-k');
-        if (k) {
-          anahtarlar[k] = (durum === 'Reddedildi') ? false : sw.classList.contains('on');
-        }
+    function urunGridCiz() {
+      var grid = document.getElementById('grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      EGE_URUN_KATALOGU.forEach(function (u, idx) {
+        if (aktifKategori !== 'Tümü' && u.kategori !== aktifKategori) return;
+        var card = document.createElement('div');
+        card.className = 'urun-kart';
+        card.onclick = function () { acFull(idx); };
+        var imgUrl = 'https://drive.google.com/thumbnail?id=' + u.id + '&sz=w1000';
+        card.innerHTML =
+          '<div class="urun-img"><img src="' + imgUrl + '" alt="' + u.ad + '" loading="lazy" /></div>' +
+          '<div class="urun-ad">' + u.ad + '</div>' +
+          '<div class="urun-gram">' + u.gram + '</div>' +
+          '<div class="urun-eski">' + u.eski + ' TL</div>' +
+          '<div class="urun-fiyat">' + u.fiyat + ' TL</div>' +
+          '<button type="button" class="urun-btn-yesil" onclick="event.stopPropagation();sepeteEkleUrun(\'' + u.ad.replace(/'/g, "\\'") + '\',' + u.fiyat + ',this)">Sepete Ekle</button>';
+        grid.appendChild(card);
       });
-      if (durum === 'Kabul Edildi') {
-        anahtarlar.analitik = true;
-        anahtarlar.pazarlama = true;
-        anahtarlar.islevsel = true;
-      }
-      var ayarlar = {
-        durum: durum,
-        tercihler: anahtarlar,
-        tarih: new Date().toISOString()
-      };
-      localStorage.setItem('ege_cerez_tercihi', JSON.stringify(ayarlar));
-    } catch (e) {}
-    document.getElementById('vcardKapsayici').style.display = 'none';
-    egeBildirimGoster('Çerez tercihiniz kaydedildi: ' + durum);
-  }
-
-  /* 4 KATMANLI KALICI SEPET MİMARİSİ + BELLEK YEDEĞİ + SAYFA YENİLENME / ANA SAYFA / POSTMESSAGE KORUMASI */
-  var EGE_SEPET_KEY = 'ege_sepet';
-  var EGE_WIN_PREFIX = 'EGE_SEPET_V1:';
-  var _egeBellekSepet = [];
-
-  function normalizeSepet(arr) {
-    if (!Array.isArray(arr)) return [];
-    var temiz = [];
-    for (var i = 0; i < arr.length; i++) {
-      var item = arr[i];
-      if (!item || !item.a) continue;
-      var q = parseInt(item.q, 10);
-      var f = parseFloat(item.f);
-      if (isNaN(q) || q <= 0) q = 1;
-      if (isNaN(f) || f < 0) f = 0;
-      temiz.push({ a: String(item.a), f: f, q: q });
     }
-    return temiz;
-  }
 
-  function windowNameOku() {
-    try {
-      var wn = window.name || '';
-      var idx = wn.indexOf(EGE_WIN_PREFIX);
-      if (idx === -1) return [];
-      var raw = wn.slice(idx + EGE_WIN_PREFIX.length);
-      var endIdx = raw.indexOf('||EGE_END||');
-      if (endIdx !== -1) raw = raw.slice(0, endIdx);
-      return normalizeSepet(JSON.parse(decodeURIComponent(raw)));
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function windowNameYaz(arr) {
-    try {
-      var encoded = encodeURIComponent(JSON.stringify(normalizeSepet(arr)));
-      var block = EGE_WIN_PREFIX + encoded + '||EGE_END||';
-      var wn = window.name || '';
-      var idx = wn.indexOf(EGE_WIN_PREFIX);
-      if (idx !== -1) {
-        var endIdx = wn.indexOf('||EGE_END||', idx);
-        if (endIdx !== -1) {
-          window.name = wn.slice(0, idx) + block + wn.slice(endIdx + '||EGE_END||'.length);
-        } else {
-          window.name = wn.slice(0, idx) + block;
-        }
-      } else {
-        window.name = wn ? (wn + ' ' + block) : block;
+    function acFull(idx) {
+      aktifUrun = EGE_URUN_KATALOGU[idx];
+      if (!aktifUrun) return;
+      document.getElementById('fullImg').src = 'https://drive.google.com/thumbnail?id=' + aktifUrun.id + '&sz=w1000';
+      document.getElementById('fullAd').innerText = aktifUrun.ad;
+      document.getElementById('fullGram').innerText = aktifUrun.gram;
+      document.getElementById('fullFiyat').innerText = aktifUrun.fiyat + ' TL (Önceki: ' + aktifUrun.eski + ' TL)';
+      var rows = '';
+      for (var k in aktifUrun.detay) {
+        rows += '<tr><td>' + k + '</td><td>' + aktifUrun.detay[k] + '</td></tr>';
       }
-    } catch (e) {}
-  }
+      document.getElementById('fullTable').innerHTML = rows;
+      var fullBtn = document.getElementById('fullBtn');
+      fullBtn.innerText = 'Sepete Ekle';
+      fullBtn.classList.remove('eklendi');
+      fullBtn.onclick = function () { sepeteEkleUrun(aktifUrun.ad, aktifUrun.fiyat, fullBtn); };
+      document.getElementById('fullPop').style.display = 'flex';
+      EGE_INTEGRATION_HUB.trackEvent('view_item', { item_name: aktifUrun.ad, price: aktifUrun.fiyat });
+    }
 
-  function urlSepetOku() {
-    try {
-      var kaynaklar = [window.location.href || ''];
+    function kapatFull() {
+      document.getElementById('fullPop').style.display = 'none';
+    }
+
+    function sepeteEkleUrun(ad, fiyat, btn) {
+      window.egeSepeteEkle(ad, fiyat, 1);
+      var toast = document.getElementById('toast');
+      if (toast) {
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 1400);
+      }
+      if (btn) {
+        var onceki = btn.innerText;
+        btn.innerText = 'Sepete Eklendi ✓';
+        btn.classList.add('eklendi');
+        setTimeout(function () {
+          btn.innerText = onceki || 'Sepete Ekle';
+          btn.classList.remove('eklendi');
+        }, 1400);
+      }
+    }
+
+    /* =========================================================================
+       3. ÇOK KATMANLI KALICI SEPET (ZERO-LOSS PERSISTENCE)
+       ========================================================================= */
+    var EGE_SEPET_KEY = 'ege_sepet';
+    var EGE_WIN_PREFIX = 'EGE_SEPET_V1:';
+    var _egeBellekSepet = [];
+
+    function normalizeSepet(arr) {
+      if (!Array.isArray(arr)) return [];
+      var out = [];
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (!it || !it.a) continue;
+        var q = parseInt(it.q, 10);
+        var f = parseFloat(it.f);
+        if (isNaN(q) || q <= 0) q = 1;
+        if (isNaN(f) || f < 0) f = 0;
+        out.push({ a: String(it.a), f: f, q: q });
+      }
+      return out;
+    }
+
+    function windowNameOku() {
       try {
-        if (window.parent && window.parent !== window && window.parent.location && window.parent.location.href) {
-          kaynaklar.push(window.parent.location.href);
+        var wn = window.name || '';
+        var idx = wn.indexOf(EGE_WIN_PREFIX);
+        if (idx === -1) return [];
+        var raw = wn.slice(idx + EGE_WIN_PREFIX.length);
+        var endIdx = raw.indexOf('||EGE_END||');
+        if (endIdx !== -1) raw = raw.slice(0, endIdx);
+        return normalizeSepet(JSON.parse(decodeURIComponent(raw)));
+      } catch (e) { return []; }
+    }
+
+    function windowNameYaz(arr) {
+      try {
+        var block = EGE_WIN_PREFIX + encodeURIComponent(JSON.stringify(normalizeSepet(arr))) + '||EGE_END||';
+        var wn = window.name || '';
+        var idx = wn.indexOf(EGE_WIN_PREFIX);
+        if (idx !== -1) {
+          var endIdx = wn.indexOf('||EGE_END||', idx);
+          window.name = endIdx !== -1 ? (wn.slice(0, idx) + block + wn.slice(endIdx + '||EGE_END||'.length)) : (wn.slice(0, idx) + block);
+        } else {
+          window.name = wn ? (wn + ' ' + block) : block;
         }
       } catch (e) {}
+    }
 
-      for (var i = 0; i < kaynaklar.length; i++) {
-        var match = kaynaklar[i].match(/[?&#]sepet=([^&#]+)/i);
+    function urlSepetOku() {
+      try {
+        var match = (window.location.href || '').match(/[?&#]sepet=([^&#]+)/i);
         if (match && match[1]) {
-          var parsed = JSON.parse(decodeURIComponent(match[1]));
-          var norm = normalizeSepet(parsed);
-          if (norm.length > 0) return norm;
+          return normalizeSepet(JSON.parse(decodeURIComponent(match[1])));
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function oku() {
+      var localD = [], sessionD = [], nameD = windowNameOku(), urlD = urlSepetOku();
+      try { var l = localStorage.getItem(EGE_SEPET_KEY); if (l) localD = normalizeSepet(JSON.parse(l)); } catch (e) {}
+      try { var s = sessionStorage.getItem(EGE_SEPET_KEY); if (s) sessionD = normalizeSepet(JSON.parse(s)); } catch (e) {}
+      var secilen = localD.length ? localD : (sessionD.length ? sessionD : (nameD.length ? nameD : (urlD.length ? urlD : _egeBellekSepet.slice())));
+      if (secilen.length > 0) {
+        _egeBellekSepet = secilen.slice();
+        try { localStorage.setItem(EGE_SEPET_KEY, JSON.stringify(secilen)); } catch (e) {}
+        try { sessionStorage.setItem(EGE_SEPET_KEY, JSON.stringify(secilen)); } catch (e) {}
+        windowNameYaz(secilen);
+      }
+      return secilen;
+    }
+
+    function yaz(d) {
+      var temiz = normalizeSepet(d);
+      _egeBellekSepet = temiz.slice();
+      var str = JSON.stringify(temiz);
+      try { localStorage.setItem(EGE_SEPET_KEY, str); } catch (e) {}
+      try { sessionStorage.setItem(EGE_SEPET_KEY, str); } catch (e) {}
+      windowNameYaz(temiz);
+      try {
+        window.parent.postMessage({ type: 'EGE_SEPET_SYNC', sepet: temiz }, '*');
+      } catch (e) {}
+      guncelle();
+    }
+
+    window.egeSepeteEkle = function (urunAdi, fiyat, adet) {
+      var q = parseInt(adet, 10) || 1;
+      var f = parseFloat(fiyat) || 0;
+      if (!urunAdi) return;
+      var mevcut = oku();
+      var bulundu = false;
+      for (var i = 0; i < mevcut.length; i++) {
+        if (mevcut[i].a === String(urunAdi) && parseFloat(mevcut[i].f) === f) {
+          mevcut[i].q += q;
+          bulundu = true;
+          break;
         }
       }
-      return [];
-    } catch (e) {
-      return [];
-    }
-  }
+      if (!bulundu) mevcut.push({ a: String(urunAdi), f: f, q: q });
+      yaz(mevcut);
+      EGE_INTEGRATION_HUB.trackEvent('add_to_cart', { item_name: urunAdi, value: f * q, currency: 'TRY' });
+      egeBildirimGoster(urunAdi + ' sepete eklendi');
+    };
 
-  function anlikSepetHamOku() {
-    var localData = [];
-    var sessionData = [];
-    var nameData = windowNameOku();
-    var urlData = urlSepetOku();
+    var aktifIndirimKod = '';
+    var aktifIndirimOrani = 0;
+    var seciliTaksitMetni = 'Tek Çekim';
+    var faturaTipi = 'bireysel', secKargo = 'Yurtiçi Kargo', secOdemeTip = 'Kapıda Ödeme';
 
-    try {
-      var ld = localStorage.getItem(EGE_SEPET_KEY);
-      if (ld) localData = normalizeSepet(JSON.parse(ld));
-    } catch (e) {}
+    function netToplamHesapla(ham) {
+      var t = Number(ham) || 0;
+      return aktifIndirimOrani > 0 && t > 0 ? Math.max(0, Math.round(t * (1 - aktifIndirimOrani))) : t;
+    }
 
-    try {
-      var sd = sessionStorage.getItem(EGE_SEPET_KEY);
-      if (sd) sessionData = normalizeSepet(JSON.parse(sd));
-    } catch (e) {}
+    function guncelle() {
+      var s = oku(), a = 0, hamT = 0;
+      for (var i = 0; i < s.length; i++) { a += s[i].q; hamT += s[i].f * s[i].q; }
+      var sonT = netToplamHesapla(hamT);
+      if (document.getElementById('hdrSepetAdet')) document.getElementById('hdrSepetAdet').innerText = a;
+      if (document.getElementById('hdrSepetTutar')) document.getElementById('hdrSepetTutar').innerText = sonT + ' TL';
+      if (document.getElementById('sepetAdetBaslik')) document.getElementById('sepetAdetBaslik').innerText = a;
+      if (document.getElementById('sepetToplamTutar')) document.getElementById('sepetToplamTutar').innerText = sonT + ' TL';
+      if (document.getElementById('altTutar')) document.getElementById('altTutar').innerText = sonT + ' TL';
+      if (document.getElementById('altAdet')) document.getElementById('altAdet').innerText = a;
+    }
 
-    if (localData.length > 0) {
-      _egeBellekSepet = localData.slice();
-      return localData;
+    function sepetModalAc() {
+      var s = oku(), t = 0, adet = 0, html = '';
+      if (!s.length) {
+        html = '<div style="text-align:center;padding:28px;color:#888;">Sepetiniz henüz boş.</div>';
+      } else {
+        for (var i = 0; i < s.length; i++) {
+          t += s[i].f * s[i].q;
+          adet += s[i].q;
+          html += '<div class="sepet-tablo-satir"><div><b>' + s[i].a + '</b><br><small>' + s[i].f + ' TL</small></div><div style="display:flex;align-items:center;gap:10px;"><div class="adet-kontrol-grup"><button class="adet-btn" onclick="adetDegis(' + i + ',-1)">-</button><span style="font-weight:800;min-width:18px;text-align:center;">' + s[i].q + '</span><button class="adet-btn" onclick="adetDegis(' + i + ',1)">+</button></div><b>' + (s[i].f * s[i].q) + ' TL</b></div></div>';
+        }
+      }
+      document.getElementById('sepetUrunTablosu').innerHTML = html;
+      document.getElementById('sepetAdetBaslik').innerText = adet;
+      document.getElementById('sepetToplamTutar').innerText = netToplamHesapla(t) + ' TL';
+      document.getElementById('sepetModalOverlay').classList.add('acik');
     }
-    if (sessionData.length > 0) {
-      _egeBellekSepet = sessionData.slice();
-      return sessionData;
+    function sepetModalKapat() { document.getElementById('sepetModalOverlay').classList.remove('acik'); }
+    function adetDegis(i, d) {
+      var s = oku();
+      if (!s[i]) return;
+      s[i].q += d;
+      if (s[i].q <= 0) s.splice(i, 1);
+      yaz(s);
+      sepetModalAc();
     }
-    if (nameData.length > 0) {
-      _egeBellekSepet = nameData.slice();
-      return nameData;
-    }
-    if (urlData.length > 0) {
-      _egeBellekSepet = urlData.slice();
-      return urlData;
-    }
-    if (_egeBellekSepet.length > 0) {
-      return _egeBellekSepet.slice();
-    }
-    return [];
-  }
+    function sepettenOdemeGec() { sepetModalKapat(); odemeAc(); }
 
-  function sepetliLinkOlustur(url) {
-    if (!url || url === '#' || url.indexOf('javascript:') === 0) return url;
-    try {
-      var mevcut = anlikSepetHamOku();
-      if (mevcut.length === 0) return url;
-      var parcalar = url.split('#');
-      var temelUrl = parcalar[0];
-      var oncekiHash = parcalar[1] ? parcalar[1].replace(/(^|&)sepet=[^&]*/gi, '').replace(/^&/, '') : '';
-      var encoded = encodeURIComponent(JSON.stringify(mevcut));
-      if (encoded.length > 7500) return url;
-      var hashStr = 'sepet=' + encoded + (oncekiHash ? '&' + oncekiHash : '');
-      return temelUrl + '#' + hashStr;
-    } catch (e) {
-      return url;
+    function faturaTipSec(t) {
+      faturaTipi = t;
+      document.getElementById('btnBireysel').classList.toggle('active', t === 'bireysel');
+      document.getElementById('btnKurumsal').classList.toggle('active', t === 'kurumsal');
+      document.getElementById('kurumsalAlan').style.display = t === 'kurumsal' ? 'block' : 'none';
     }
-  }
-
-  function tumLinklereSepetYaz(el) {
-    if (!el || !el.getAttribute) return;
-    var tabanHref = el.getAttribute('data-ege-base-href') || el.getAttribute('href');
-    if (!tabanHref || tabanHref.indexOf('sites.google.com/view/egeyoremsarkuteri') === -1) return;
-    if (!el.getAttribute('data-ege-base-href')) {
-      el.setAttribute('data-ege-base-href', tabanHref.split('#')[0]);
+    function secRadio(el) {
+      var box = el.closest('.odeme-kart') || el.parentElement;
+      box.querySelectorAll('.radio').forEach(function (r) { r.classList.remove('secili'); });
+      var r = el.querySelector('.radio');
+      if (r) r.classList.add('secili');
     }
-    var guncelUrl = sepetliLinkOlustur(el.getAttribute('data-ege-base-href'));
-    if (guncelUrl) el.setAttribute('href', guncelUrl);
-  }
+    function kargoSec(el, v) { secRadio(el); secKargo = v; }
+    function odemeTipSec(el, v) { secRadio(el); secOdemeTip = v; }
+    function taksitSec(el, etiket) {
+      el.parentElement.querySelectorAll('.taksit').forEach(function (item) {
+        item.classList.remove('secili');
+        var r = item.querySelector('.radio');
+        if (r) r.classList.remove('secili');
+      });
+      el.classList.add('secili');
+      var r = el.querySelector('.radio');
+      if (r) r.classList.add('secili');
+      seciliTaksitMetni = etiket;
+    }
 
-  function menuLinkleriniSenkronla() {
-    var linkler = document.querySelectorAll('#egeDrawerList a[href], #aramaSonuclari a[href], a[href*="sites.google.com/view/egeyoremsarkuteri"]');
-    linkler.forEach(function(a) {
-      tumLinklereSepetYaz(a);
-      if (a.dataset.egeBound === '1') return;
-      a.dataset.egeBound = '1';
-      ['mousedown', 'touchstart', 'click'].forEach(function(evt) {
-        a.addEventListener(evt, function() {
-          var mevcut = anlikSepetHamOku();
-          if (mevcut.length > 0) {
-            _egeBellekSepet = mevcut.slice();
-            try { localStorage.setItem(EGE_SEPET_KEY, JSON.stringify(mevcut)); } catch (e) {}
-            try { sessionStorage.setItem(EGE_SEPET_KEY, JSON.stringify(mevcut)); } catch (e) {}
-            windowNameYaz(mevcut);
-          }
-          tumLinklereSepetYaz(a);
-          if (evt === 'click') panelleriSifirla();
-        }, { passive: true });
+    function odemeAc() {
+      var s = oku();
+      if (!s.length) { alert('Sepetiniz boş. Önce ürün ekleyin.'); return; }
+      var ham = 0, adet = 0;
+      for (var i = 0; i < s.length; i++) { ham += s[i].f * s[i].q; adet += s[i].q; }
+      var t = netToplamHesapla(ham);
+      seciliTaksitMetni = 'Tek Çekim';
+      document.getElementById('taksitler').innerHTML =
+        '<div class="taksit secili" onclick="taksitSec(this,\'Tek Çekim\')"><div style="display:flex;align-items:center;gap:10px;"><div class="radio secili"></div>Tek Çekim</div><b>' + t + ' TL</b></div>' +
+        '<div class="taksit" onclick="taksitSec(this,\'3 Taksit\')"><div style="display:flex;align-items:center;gap:10px;"><div class="radio"></div>3 Taksit</div><b>3x' + Math.round(t / 3) + ' TL</b></div>' +
+        '<div class="taksit" onclick="taksitSec(this,\'6 Taksit\')"><div style="display:flex;align-items:center;gap:10px;"><div class="radio"></div>6 Taksit</div><b>6x' + Math.round(t / 6) + ' TL</b></div>';
+      document.getElementById('altTutar').innerText = t + ' TL';
+      document.getElementById('altAdet').innerText = adet;
+      document.getElementById('odemeOverlay').classList.add('acik');
+      EGE_INTEGRATION_HUB.trackEvent('begin_checkout', { value: t, currency: 'TRY' });
+    }
+    function odemeKapat() { document.getElementById('odemeOverlay').classList.remove('acik'); }
+
+    function indirimUygula() {
+      var kod = document.getElementById('indirimKod').value.trim().toUpperCase();
+      var oranMap = { 'EGE10': 0.10, 'YOREM15': 0.15, 'KUTAHYA10': 0.10 };
+      if (!kod || !oranMap[kod]) {
+        alert('Geçerli kodlar: EGE10, YOREM15, KUTAHYA10');
+        return;
+      }
+      aktifIndirimKod = kod;
+      aktifIndirimOrani = oranMap[kod];
+      var d = document.getElementById('indirimDurumMetni');
+      d.innerText = kod + ' uygulandı (%' + Math.round(aktifIndirimOrani * 100) + ' indirim)';
+      d.style.display = 'block';
+      guncelle();
+      if (document.getElementById('odemeOverlay').classList.contains('acik')) odemeAc();
+    }
+
+    function odemeTamamla() {
+      var s = oku();
+      if (!s.length) { alert('Sepet boş.'); return; }
+      var ad = document.getElementById('fAdSoyad').value.trim();
+      var tc = document.getElementById('fTc').value.trim();
+      var tel = document.getElementById('fTelefon').value.trim();
+      var eposta = document.getElementById('fEposta').value.trim();
+      var adres = document.getElementById('fAdres').value.trim();
+      var il = document.getElementById('fIl').value.trim();
+      var ilce = document.getElementById('fIlce').value.trim();
+      if (!ad || !tc || !tel || !eposta || !adres || !il || !ilce) {
+        alert('Lütfen * işaretli fatura alanlarını doldurun.');
+        return;
+      }
+      if (!document.getElementById('kvkkOnay').checked) {
+        alert('KVKK ve satış sözleşmesi onayını işaretleyin.');
+        return;
+      }
+      var ham = 0;
+      for (var i = 0; i < s.length; i++) ham += s[i].f * s[i].q;
+      var t = netToplamHesapla(ham);
+      var siparisNo = 'EY-' + Date.now().toString().slice(-6);
+
+      var orderPayload = {
+        orderId: siparisNo,
+        items: s,
+        total: t,
+        discountCode: aktifIndirimKod,
+        customer: { name: ad, tc: tc, phone: tel, email: eposta, address: adres + ' ' + ilce + '/' + il },
+        shipping: secKargo,
+        paymentType: secOdemeTip,
+        installment: seciliTaksitMetni
+      };
+
+      EGE_INTEGRATION_HUB.trackEvent('purchase', { transaction_id: siparisNo, value: t, currency: 'TRY' });
+      EGE_INTEGRATION_HUB.dispatchOrderNotification(orderPayload);
+
+      var txt = '*YENİ SİPARİŞ (' + siparisNo + ') - EGE YÖREM*%0A%0A';
+      for (var j = 0; j < s.length; j++) txt += '- ' + s[j].a + ' x' + s[j].q + ' = ' + (s[j].f * s[j].q) + ' TL%0A';
+      txt += '%0A*TOPLAM:* ' + t + ' TL%0A*MÜŞTERİ:* ' + ad + ' (' + tel + ')%0A*ADRES:* ' + adres + ' ' + ilce + '/' + il + '%0A*KARGO:* ' + secKargo + '%0A*ÖDEME:* ' + secOdemeTip + ' (' + seciliTaksitMetni + ')';
+      window.open('https://wa.me/' + EGE_INTEGRATION_HUB.messaging.whatsappNumber + '?text=' + txt, '_blank');
+
+      if (EGE_INTEGRATION_HUB.payment.clearCartAfterOrder) {
+        yaz([]);
+        odemeKapat();
+      }
+    }
+
+    /* =========================================================================
+       4. 26 SAYFA İÇERİK MOTORU (YASAL, KURUMSAL, İŞLEM & KATEGORİLER)
+       ========================================================================= */
+    var EGE_SAYFA_METINLERI = {
+      'gizlilik-ve-kvkk': {
+        baslik: 'Gizlilik ve KVKK Aydınlatma Metni',
+        html: '<p><strong>Ege Yörem Şarküteri</strong> olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca; ad-soyad, iletişim bilgileri, teslimat/fatura adresi ve sipariş kayıtlarınızı yalnızca siparişin hazırlanması, kargolanması, yasal yükümlülüklerin yerine getirilmesi ve müşteri desteği amacıyla işleriz.</p><h3>Haklarınız ve İletişim</h3><p>KVKK kapsamındaki bilgi edinme, düzeltme, silme ve itiraz taleplerinizi <strong>himmetdemirciel205@gmail.com</strong> adresine veya <strong>+90 535 839 63 06</strong> hattına iletebilirsiniz.</p>'
+      },
+      'mesafeli-satis-sozlesmesi': {
+        baslik: 'Mesafeli Satış Sözleşmesi Bilgilendirmesi',
+        html: '<p>İşbu bilgilendirme, alıcı ile <strong>Ege Yörem Şarküteri</strong> (Servi Mahallesi, Kütahya Merkez) arasında elektronik ortamda oluşturulan siparişlere ilişkin temel satış koşullarını özetler.</p><h3>Teslimat ve Ödeme</h3><p>Siparişler ödeme/onay durumuna göre hazırlanır ve seçilen kargo firmasıyla alıcının belirttiği adrese sevk edilir. Hatalı veya eksik adres kaynaklı gecikmelerden alıcı sorumludur.</p>'
+      },
+      'iptal-ve-iade-kosullari': {
+        baslik: 'İptal ve İade Koşulları',
+        html: '<p>Siparişiniz kargoya verilmeden önce <strong>+90 535 839 63 06</strong> veya <strong>himmetdemirciel205@gmail.com</strong> üzerinden iptal talebi oluşturabilirsiniz.</p><h3>Gıda Ürünlerinde İade</h3><p>Çabuk bozulabilen veya son tüketim tarihi geçebilecek gıda/şarküteri ürünlerinde (peynir, zeytin, şarküteri, bal vb.), ambalajı açılmamış, bozulmamış ve hijyen kurallarına uygun olması kaydıyla teslimat sorunları incelenir. Hasarlı veya yanlış ürün tesliminde kargo tutanağı/fotoğrafla birlikte aynı gün bizimle iletişime geçiniz.</p>'
+      },
+      'odeme-ve-guvenlik': {
+        baslik: 'Ödeme ve Güvenlik',
+        html: '<p>Mağazamızda kapıda ödeme, havale/EFT ve ödeme altyapısı entegrasyonuna uygun güvenli ödeme adımları sunulur. Kart bilgileriniz yüksek güvenlik standartlarıyla korunur ve sitemizde düz metin olarak saklanmaz.</p>'
+      },
+      'ssl-guvenli-alisveris': {
+        baslik: 'SSL Güvenli Alışveriş',
+        html: '<p>Sayfa ve form iletişimleri HTTPS / TLS şifreleme protokolü üzerinden aktarılır. İletişim ve sipariş bilgilerinizin yetkisiz üçüncü kişilerce okunmasına karşı teknik tedbirler uygulanır.</p>'
+      },
+      'hakkimizda': {
+        baslik: 'Hakkımızda — Ege Yörem Şarküteri',
+        html: '<p><strong>Ege Yörem Şarküteri</strong>, <strong>Servi Mahallesi, Kütahya Merkez</strong> merkezli faaliyet gösteren, Ege ve Anadolu\'nun yöresel şarküteri, peynir, zeytin, bal ve doğal ürünlerini güvenilir üretici tedarikçilerle özel üretim standartlarında sunan bir işletmedir.</p>'
+      },
+      'neden-ege-yorem': {
+        baslik: 'Neden Ege Yörem?',
+        html: '<ul><li>Güvenilir üretici tedarikçilerle seçilmiş yöresel çeşitler</li><li>Açık ve anlaşılır ürün nitelikleri, gramaj ve saklama bilgileri</li><li>Kesintisiz sepet koruması ve hızlı iletişim desteği</li></ul>'
+      },
+      'siparis-ve-teslimat': {
+        baslik: 'Sipariş ve Teslimat',
+        html: '<p>Sepetinize eklediğiniz ürünleri ödeme adımında fatura ve kargo bilgilerinizi girerek tamamlayabilirsiniz. Teslimat süresi ve kargo koşulları ürünün niteliğine ve teslimat bölgesine göre değişkenlik gösterebilir.</p>'
+      },
+      'kargo-takibi': {
+        baslik: 'Kargo Takibi',
+        html: '<p>Kargoya verilen siparişleriniz için takip bilgisi sipariş/iletişim kanalınız üzerinden paylaşılır. Destek için <strong>+90 535 839 63 06</strong> hattına ulaşabilirsiniz.</p>'
+      },
+      'siparis-sorgulama': {
+        baslik: 'Sipariş Sorgulama',
+        html: '<p>Sipariş durumunuzu öğrenmek için sipariş numaranız ve ad-soyad bilginizle WhatsApp Business (<strong>+90 535 839 63 06</strong>) veya e-posta (<strong>himmetdemirciel205@gmail.com</strong>) üzerinden sorgulama yapabilirsiniz.</p>'
+      },
+      'sss-sikca-sorulan-sorular': {
+        baslik: 'Sıkça Sorulan Sorular (SSS)',
+        html: '<h3>Sepetim sayfa yenilenince silinir mi?</h3><p>Hayır, sepet verileriniz tarayıcı depolama katmanları ve oturum senkronu ile korunur.</p><h3>Ürün saklama koşulları nedir?</h3><p>Peynir, şarküteri ve karışık paketler için ürün detay penceresindeki saklama koşullarını (genellikle +4°C) takip ediniz.</p>'
+      }
+    };
+
+    var KATEGORI_SAYFA_HARITASI = {
+      'urunlerimiz': 'Tümü',
+      'sarkuteri-urunleri': 'Şarküteri',
+      'peynir-cesitleri': 'Peynir',
+      'zeytin-ve-cesitleri': 'Zeytin & Yağ',
+      'zeytinyagi': 'Zeytin & Yağ',
+      'bal-ve-dogal-urunler': 'Bal & Kuruyemiş',
+      'kuruyemis-baharat-ve-temel-gida': 'Bal & Kuruyemiş'
+    };
+
+    function sayfaAc(slug) {
+      drawerKapat();
+      aramaPanelKapat();
+      var ustSerit = document.getElementById('sayfaUstSerit');
+      var icerikKutu = document.getElementById('sayfaIcerikKutu');
+      var anaVitrin = document.getElementById('anaVitrinBlok');
+
+      if (!slug || slug === 'ana-sayfa') {
+        ustSerit.classList.remove('aktif');
+        icerikKutu.classList.remove('aktif');
+        anaVitrin.style.display = 'block';
+        kategoriFiltrele('Tümü', document.querySelector('.kat-btn'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (KATEGORI_SAYFA_HARITASI[slug]) {
+        ustSerit.classList.add('aktif');
+        icerikKutu.classList.remove('aktif');
+        anaVitrin.style.display = 'block';
+        document.getElementById('aktifSayfaBaslik').innerText = slug.replace(/-/g, ' ').toUpperCase();
+        var hedefKat = KATEGORI_SAYFA_HARITASI[slug];
+        var btns = document.querySelectorAll('.kat-btn');
+        btns.forEach(function (b) {
+          b.classList.toggle('aktif', b.innerText.indexOf(hedefKat.split(' ')[0]) !== -1);
+        });
+        aktifKategori = hedefKat;
+        urunGridCiz();
+        return;
+      }
+
+      var sayfaObj = EGE_SAYFA_METINLERI[slug] || {
+        baslik: slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }),
+        html: '<p><strong>Ege Yörem Şarküteri</strong> (' + slug + ') bilgilendirme bölümü. Detaylı bilgi ve destek için <strong>+90 535 839 63 06</strong> veya <strong>himmetdemirciel205@gmail.com</strong> ile iletişime geçebilirsiniz.</p>'
+      };
+
+      anaVitrin.style.display = 'none';
+      ustSerit.classList.add('aktif');
+      document.getElementById('aktifSayfaBaslik').innerText = sayfaObj.baslik;
+      icerikKutu.innerHTML = '<h2>' + sayfaObj.baslik + '</h2>' + sayfaObj.html;
+      icerikKutu.classList.add('aktif');
+      EGE_INTEGRATION_HUB.trackEvent('page_view_virtual', { page_slug: slug });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       5. ARAMA, DRAWER, ÜYELİK, ÇEREZ & AKORDEON
+       ========================================================================= */
+    function drawerAc() { document.getElementById('egeDrawer').classList.add('aktif'); }
+    function drawerKapat() { document.getElementById('egeDrawer').classList.remove('aktif'); }
+    function aramaPanelAc() {
+      document.getElementById('aramaYanPanel').classList.add('aktif');
+      document.getElementById('panelAramaInput').focus();
+    }
+    function aramaPanelKapat() { document.getElementById('aramaYanPanel').classList.remove('aktif'); }
+
+    function siteIciSayfadaAra() {
+      var q = document.getElementById('panelAramaInput').value.trim().toLocaleLowerCase('tr');
+      var out = document.getElementById('aramaSonuclari');
+      if (!q) { out.innerHTML = 'Aramak istediğiniz kelimeyi yazın...'; return; }
+      var items = [];
+      EGE_URUN_KATALOGU.forEach(function (u, i) {
+        if ((u.ad + ' ' + u.kategori + ' ' + u.gram).toLocaleLowerCase('tr').indexOf(q) !== -1) {
+          items.push('<div class="arama-sonuc-item"><a class="arama-sonuc-mavi-baslik" onclick="aramaPanelKapat();acFull(' + i + ')">' + u.ad + ' — ' + u.fiyat + ' TL</a><div style="font-size:11.5px;color:#666;">Ürün • ' + u.kategori + '</div></div>');
+        }
+      });
+      document.querySelectorAll('#egeDrawerList a').forEach(function (a) {
+        var txt = (a.innerText || '').trim();
+        var href = a.getAttribute('href') || '';
+        if (txt.toLocaleLowerCase('tr').indexOf(q) !== -1 && href.indexOf('#') === 0) {
+          var slug = href.slice(1);
+          items.push('<div class="arama-sonuc-item"><a class="arama-sonuc-mavi-baslik" onclick="sayfaAc(\'' + slug + '\')">' + txt + '</a><div style="font-size:11.5px;color:#666;">Sayfa / Bölüm</div></div>');
+        }
+      });
+      out.innerHTML = items.length ? items.join('') : '<div style="padding:12px;color:#888;">Eşleşen kayıt bulunamadı.</div>';
+    }
+
+    function ikonModalAc() { document.getElementById('modalArka').style.display = 'flex'; }
+    function modalKapat() { document.getElementById('modalArka').style.display = 'none'; }
+    function sekmeDegis(t) {
+      document.getElementById('tabGiris').classList.toggle('aktif', t === 'giris');
+      document.getElementById('tabKayit').classList.toggle('aktif', t === 'kayit');
+      document.getElementById('formGiris').classList.toggle('aktif', t === 'giris');
+      document.getElementById('formKayit').classList.toggle('aktif', t === 'kayit');
+    }
+
+    function kayitOl() {
+      var ad = document.getElementById('kAd').value.trim();
+      var soyad = document.getElementById('kSoyad').value.trim();
+      var mail = document.getElementById('kMail').value.trim();
+      var sifre = document.getElementById('kSifre').value.trim();
+      if (!ad || !soyad || !mail || !sifre) { alert('Lütfen tüm alanları doldurun.'); return; }
+      try {
+        localStorage.setItem('ege_kayitli_profil', JSON.stringify({ ad: ad, soyad: soyad, mail: mail }));
+      } catch (e) {}
+      if (!document.getElementById('fAdSoyad').value) document.getElementById('fAdSoyad').value = ad + ' ' + soyad;
+      if (!document.getElementById('fEposta').value) document.getElementById('fEposta').value = mail;
+      modalKapat();
+      egeBildirimGoster('Üyeliğiniz oluşturuldu, hoş geldiniz ' + ad + '.');
+    }
+
+    function girisYapKontrol() {
+      var mail = document.getElementById('gMail').value.trim();
+      var sifre = document.getElementById('gSifre').value.trim();
+      if (!mail || !sifre) { alert('E-posta ve şifre giriniz.'); return; }
+      if (!document.getElementById('fEposta').value) document.getElementById('fEposta').value = mail;
+      modalKapat();
+      egeBildirimGoster('Giriş yapıldı: ' + mail);
+    }
+
+    function cerezTercihUygula(secim) {
+      var kabul = secim === 'kabul';
+      if (typeof window.gtag === 'function') {
+        gtag('consent', 'update', {
+          'analytics_storage': kabul ? 'granted' : 'denied',
+          'ad_storage': kabul ? 'granted' : 'denied',
+          'ad_user_data': kabul ? 'granted' : 'denied',
+          'ad_personalization': kabul ? 'granted' : 'denied'
+        });
+      }
+      try { localStorage.setItem('ege_cerez_karar', secim); } catch (e) {}
+      document.getElementById('ege-cookie-box').style.display = 'none';
+      egeBildirimGoster(kabul ? 'Çerez tercihleri kabul edildi.' : 'Analitik/reklam çerezleri reddedildi.');
+    }
+
+    var _toastTimer = null;
+    function egeBildirimGoster(msg) {
+      var t = document.getElementById('egeToast');
+      if (!t) return;
+      t.innerText = msg;
+      t.classList.add('goster');
+      if (_toastTimer) clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(function () { t.classList.remove('goster'); }, 2500);
+    }
+
+    document.querySelectorAll('.accordion-header').forEach(function (hdr) {
+      hdr.addEventListener('click', function () {
+        this.parentElement.classList.toggle('active');
+        var c = this.nextElementSibling;
+        c.style.maxHeight = c.style.maxHeight ? null : (c.scrollHeight + 'px');
       });
     });
-  }
 
-  function postMessageSepetYayini(sepetListesi) {
-    try {
-      var payload = { type: 'EGE_SEPET_SYNC', sepet: normalizeSepet(sepetListesi) };
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage(payload, '*');
-      }
-      var frames = document.querySelectorAll('iframe');
-      for (var i = 0; i < frames.length; i++) {
-        if (frames[i].contentWindow) {
-          frames[i].contentWindow.postMessage(payload, '*');
-        }
-      }
-    } catch (e) {}
-  }
-
-  function oku() {
-    var secilen = anlikSepetHamOku();
-    if (secilen.length > 0) {
-      _egeBellekSepet = secilen.slice();
-      try { localStorage.setItem(EGE_SEPET_KEY, JSON.stringify(secilen)); } catch (e) {}
-      try { sessionStorage.setItem(EGE_SEPET_KEY, JSON.stringify(secilen)); } catch (e) {}
-      windowNameYaz(secilen);
-    }
-    return secilen;
-  }
-
-  function yaz(d) {
-    var temiz = normalizeSepet(d);
-    _egeBellekSepet = temiz.slice();
-    var jsonStr = JSON.stringify(temiz);
-    try { localStorage.setItem(EGE_SEPET_KEY, jsonStr); } catch (e) {}
-    try { sessionStorage.setItem(EGE_SEPET_KEY, jsonStr); } catch (e) {}
-    windowNameYaz(temiz);
-    menuLinkleriniSenkronla();
-    postMessageSepetYayini(temiz);
-    guncelle();
-  }
-
-  /* HARİCİ KART / SAYFA ENTEGRASYONU İÇİN ORTAK ÜRÜN EKLEME FONKSİYONU */
-  window.egeSepeteEkle = function(urunAdi, fiyat, adet) {
-    var q = parseInt(adet, 10);
-    var f = parseFloat(fiyat);
-    if (!urunAdi || isNaN(f)) return;
-    if (isNaN(q) || q <= 0) q = 1;
-
-    var mevcut = oku();
-    var bulundu = false;
-    for (var i = 0; i < mevcut.length; i++) {
-      if (mevcut[i].a === String(urunAdi) && parseFloat(mevcut[i].f) === f) {
-        mevcut[i].q += q;
-        bulundu = true;
-        break;
-      }
-    }
-    if (!bulundu) {
-      mevcut.push({ a: String(urunAdi), f: f, q: q });
-    }
-    yaz(mevcut);
-    egeBildirimGoster(urunAdi + ' sepete eklendi');
-  };
-
-  /* İNDİRİM VE TAKSİT DURUMU */
-  var aktifIndirimKod = '';
-  var aktifIndirimOrani = 0;
-  var seciliTaksitMetni = 'Tek Çekim';
-  var seciliOdemeYontemi = 'Banka & Kredi Kartı';
-
-  function netToplamHesapla(hamToplam) {
-    var tutar = Number(hamToplam) || 0;
-    if (aktifIndirimOrani > 0 && tutar > 0) {
-      return Math.max(0, Math.round(tutar * (1 - aktifIndirimOrani)));
-    }
-    return tutar;
-  }
-
-  function guncelle() {
-    var s = oku(), a = 0, hamT = 0;
-    for (var i = 0; i < s.length; i++) {
-      a += (s[i].q || 1);
-      hamT += (s[i].f || 0) * (s[i].q || 1);
-    }
-    var sonT = netToplamHesapla(hamT);
-    if (document.getElementById('hdrSepetAdet')) document.getElementById('hdrSepetAdet').innerText = a;
-    if (document.getElementById('hdrSepetTutar')) document.getElementById('hdrSepetTutar').innerText = sonT + ' TL';
-    if (document.getElementById('sepetAdetBaslik')) document.getElementById('sepetAdetBaslik').innerText = a;
-    if (document.getElementById('sepetToplamTutar')) document.getElementById('sepetToplamTutar').innerText = sonT + ' TL';
-    if (document.getElementById('altTutar')) document.getElementById('altTutar').innerText = sonT + ' TL';
-    if (document.getElementById('altAdet')) document.getElementById('altAdet').innerText = a;
-  }
-
-  function sepettenOdemeGec() { sepetModalKapat(); odemeAc(); }
-
-  function sepetModalAc() {
-    var s = oku(), t = 0, toplamAdet = 0, html = '';
-    if (s.length === 0) {
-      html = '<div style="text-align:center; padding:30px; color:#888;">Sepetiniz henüz boş.</div>';
-    } else {
-      for (var i = 0; i < s.length; i++) {
-        t += s[i].f * s[i].q;
-        toplamAdet += (s[i].q || 1);
-        html += '<div class="sepet-tablo-satir"><div><b>' + s[i].a + '</b><br><small>' + s[i].f + ' TL</small></div><div style="display:flex;align-items:center;gap:12px"><div class="adet-kontrol-grup"><button class="adet-btn" onclick="adetDegis(' + i + ',-1)">-</button><span style="font-weight:bold;min-width:20px;text-align:center;">' + s[i].q + '</span><button class="adet-btn" onclick="adetDegis(' + i + ',1)">+</button></div><b>' + (s[i].f * s[i].q) + ' TL</b></div></div>';
-      }
-    }
-    document.getElementById('sepetUrunTablosu').innerHTML = html;
-    document.getElementById('sepetAdetBaslik').innerText = toplamAdet;
-    document.getElementById('sepetToplamTutar').innerText = netToplamHesapla(t) + ' TL';
-    document.getElementById('sepetModalOverlay').classList.add('acik');
-  }
-  function sepetModalKapat() { document.getElementById('sepetModalOverlay').classList.remove('acik'); }
-  function adetDegis(i, m) {
-    var s = oku();
-    if (!s[i]) return;
-    s[i].q += m;
-    if (s[i].q <= 0) s.splice(i, 1);
-    yaz(s);
-    sepetModalAc();
-  }
-
-  var faturaTipi = 'bireysel', secKargo = 'Yurtiçi', secOdemeTip = 'Kapıda Ödeme';
-  function faturaTipSec(t) { faturaTipi = t; document.getElementById('btnBireysel').classList.toggle('active', t == 'bireysel'); document.getElementById('btnKurumsal').classList.toggle('active', t == 'kurumsal'); document.getElementById('kurumsalAlan').style.display = t == 'kurumsal' ? 'block' : 'none'; }
-  function sec(el) {
-    var kapsayici = el.closest('.odeme-kart') || el.parentElement;
-    kapsayici.querySelectorAll('.radio').forEach(function(r) { r.classList.remove('secili'); });
-    var rSec = el.querySelector('.radio');
-    if (rSec) rSec.classList.add('secili');
-  }
-  function kargoSec(el, v) { sec(el); secKargo = v; }
-  function odemeTipSec(el, v) { sec(el); secOdemeTip = v; }
-  function odemeYontemiSec(el, v) { sec(el); seciliOdemeYontemi = v; }
-
-  function taksitSec(el, etiket) {
-    el.parentElement.querySelectorAll('.taksit').forEach(function(item) {
-      item.classList.remove('secili');
-      var r = item.querySelector('.radio');
-      if (r) r.classList.remove('secili');
-    });
-    el.classList.add('secili');
-    var rSec = el.querySelector('.radio');
-    if (rSec) rSec.classList.add('secili');
-    seciliTaksitMetni = etiket;
-  }
-
-  function odemeAc() {
-    var s = oku();
-    if (s.length == 0) {
-      alert('Sepetinizde ürün bulunmamaktadır. Lütfen önce sepetinize ürün ekleyiniz.');
-      return;
-    }
-    var hamT = 0, a = 0;
-    for (var i = 0; i < s.length; i++) { hamT += s[i].f * s[i].q; a += (s[i].q || 1); }
-    var t = netToplamHesapla(hamT);
-    seciliTaksitMetni = 'Tek Çekim';
-
-    try {
-      var aktifRaw = localStorage.getItem('ege_aktif_oturum');
-      if (aktifRaw) {
-        var aktifObj = JSON.parse(aktifRaw);
-        if (aktifObj && aktifObj.mail) {
-          faturaBilgileriniOturumdanDoldur(aktifObj);
-          girisYapildiNotunuGuncelle(((aktifObj.ad || '') + ' ' + (aktifObj.soyad || '')).trim() || aktifObj.mail);
-        }
-      }
-    } catch (e) {}
-
-    document.getElementById('taksitler').innerHTML =
-      '<div class="taksit secili" onclick="taksitSec(this,\'Tek Çekim\')"><div style="display:flex;align-items:center;gap:10px"><div class="radio secili"></div> Tek Çekim</div><b>' + t + ' TL</b></div>' +
-      '<div class="taksit" onclick="taksitSec(this,\'3 Taksit\')"><div style="display:flex;align-items:center;gap:10px"><div class="radio"></div> 3 Taksit</div><b>3x' + Math.round(t / 3) + ' TL</b></div>' +
-      '<div class="taksit" onclick="taksitSec(this,\'6 Taksit Peşin Fiyatına\')"><div style="display:flex;align-items:center;gap:10px"><div class="radio"></div> 6 Taksit Peşin Fiyatına</div><b>6x' + Math.round(t / 6) + ' TL</b></div>';
-
-    if (document.getElementById('altTutar')) document.getElementById('altTutar').innerText = t + ' TL';
-    if (document.getElementById('altAdet')) document.getElementById('altAdet').innerText = a;
-
-    document.getElementById('odemeOverlay').classList.add('acik');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function odemeKapat() { document.getElementById('odemeOverlay').classList.remove('acik'); document.body.style.overflow = ''; }
-
-  function indirimUygula() {
-    var kod = document.getElementById('indirimKod').value.trim().toUpperCase();
-    var durumEl = document.getElementById('indirimDurumMetni');
-    if (!kod) {
-      aktifIndirimKod = '';
-      aktifIndirimOrani = 0;
-      if (durumEl) durumEl.style.display = 'none';
-      guncelle();
-      alert('Lütfen geçerli bir indirim kodu girin.');
-      return;
-    }
-
-    var oranlar = { 'EGE10': 0.10, 'YOREM15': 0.15, 'KUTAHYA10': 0.10 };
-    aktifIndirimKod = kod;
-    aktifIndirimOrani = oranlar[kod] || 0.10;
-
-    if (durumEl) {
-      durumEl.innerText = kod + ' kodu uygulandı (%' + Math.round(aktifIndirimOrani * 100) + ' indirim)';
-      durumEl.style.display = 'block';
-    }
-    guncelle();
-    if (document.getElementById('odemeOverlay').classList.contains('acik')) {
-      odemeAc();
-    }
-    alert(kod + ' kodu uygulandı (%' + Math.round(aktifIndirimOrani * 100) + ' indirim yansıtıldı).');
-  }
-
-  function odemeTamamla() {
-    var s = oku(); if (s.length == 0) { alert('Sepet boş'); return; }
-    var ad = document.getElementById('fAdSoyad').value.trim(), tc = document.getElementById('fTc').value.trim(), tel = document.getElementById('fTelefon').value.trim(), eposta = document.getElementById('fEposta').value.trim(), adres = document.getElementById('fAdres').value.trim(), il = document.getElementById('fIl').value.trim(), ilce = document.getElementById('fIlce').value.trim();
-    if (!ad || !tc || !tel || !eposta || !adres || !il || !ilce) { alert('Lütfen * işaretli fatura alanlarını doldurun'); return; }
-    if (!document.getElementById('kvkkOnay').checked) { alert('KVKK onayı zorunlu'); return; }
-
-    var hamT = 0;
-    for (var i = 0; i < s.length; i++) hamT += s[i].f * s[i].q;
-    var t = netToplamHesapla(hamT);
-
-    odemeSaglayiciHazirla({ tutar: t, urunler: s, musteri: { ad: ad, tel: tel, eposta: eposta } });
-
-    var hesapModEtiketi = (odemeHesapModu === 'giris') ? 'Giriş Yaparak Öde' : 'Giriş Yapmadan Öde (Misafir)';
-    var txt = '*YENİ SİPARİŞ - EGE YÖREM*%0A%0A';
-    for (var i = 0; i < s.length; i++) txt += '- ' + s[i].a + ' x' + s[i].q + ' = ' + (s[i].f * s[i].q) + ' TL%0A';
-    if (aktifIndirimKod) {
-      txt += '%0A*İNDİRİM KODU:* ' + aktifIndirimKod + ' (%' + Math.round(aktifIndirimOrani * 100) + ')';
-    }
-    txt += '%0A*TOPLAM:* ' + t + ' TL%0A%0A*HESAP TERCİHİ:* ' + hesapModEtiketi + '%0A%0A*FATURA*%0AAd Soyad: ' + ad + '%0ATC: ' + tc + '%0ATelefon: ' + tel + '%0AAdres: ' + adres + ' ' + ilce + '/' + il + '%0A*KARGO:* ' + secKargo + '%0A*ÖDEME:* ' + secOdemeTip + ' (' + seciliOdemeYontemi + ')%0A*TAKSİT:* ' + seciliTaksitMetni;
-    window.open('https://wa.me/905358396306?text=' + txt, '_blank');
-
-    if (EGE_PAYMENT_CONFIG.sepetiSiparisSonrasiTemizle) {
-      yaz([]);
-      odemeKapat();
-    }
-  }
-
-  /* DİĞER EMBED BLOKLARI VEYA SAYFALAR İÇİN POSTMESSAGE SENKRONU */
-  window.addEventListener('message', function (ev) {
-    try {
-      var data = ev && ev.data;
-      if (!data || typeof data !== 'object') return;
-      if (data.type === 'EGE_SEPET_ADD' && data.urun) {
-        window.egeSepeteEkle(data.urun.a, data.urun.f, data.urun.q || 1);
-      } else if (data.type === 'EGE_SEPET_SYNC' && Array.isArray(data.sepet)) {
-        var norm = normalizeSepet(data.sepet);
-        if (norm.length > 0 || anlikSepetHamOku().length === 0) {
+    window.addEventListener('message', function (ev) {
+      var d = ev && ev.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'EGE_SEPET_ADD' && d.urun) {
+        window.egeSepeteEkle(d.urun.a, d.urun.f, d.urun.q || 1);
+      } else if (d.type === 'EGE_SEPET_SYNC' && Array.isArray(d.sepet)) {
+        var norm = normalizeSepet(d.sepet);
+        if (norm.length > 0 || oku().length === 0) {
           _egeBellekSepet = norm.slice();
           try { localStorage.setItem(EGE_SEPET_KEY, JSON.stringify(norm)); } catch (e) {}
           try { sessionStorage.setItem(EGE_SEPET_KEY, JSON.stringify(norm)); } catch (e) {}
           windowNameYaz(norm);
-          menuLinkleriniSenkronla();
           guncelle();
         }
-      } else if (data.type === 'EGE_SEPET_REQUEST') {
-        var mevcut = anlikSepetHamOku();
-        if (mevcut.length > 0 && ev.source && typeof ev.source.postMessage === 'function') {
-          ev.source.postMessage({ type: 'EGE_SEPET_SYNC', sepet: mevcut }, '*');
-        }
       }
-    } catch (e) {}
-  });
+    });
 
-  window.addEventListener('storage', function (e) {
-    if (!e || e.key === EGE_SEPET_KEY) guncelle();
-  });
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) {
-      panelleriSifirla();
-      menuLinkleriniSenkronla();
-      guncelle();
-    }
-  });
-  window.addEventListener('pageshow', function () {
-    panelleriSifirla();
-    menuLinkleriniSenkronla();
+    urunGridCiz();
     guncelle();
-  });
-  window.addEventListener('focus', function () {
-    menuLinkleriniSenkronla();
-    guncelle();
-  });
-  document.addEventListener('DOMContentLoaded', function () {
-    panelleriSifirla();
-    menuLinkleriniSenkronla();
-    guncelle();
-  });
-
-  panelleriSifirla();
-  menuLinkleriniSenkronla();
-  try {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: 'EGE_SEPET_REQUEST' }, '*');
-    }
-  } catch (e) {}
-  setInterval(function () {
-    menuLinkleriniSenkronla();
-    guncelle();
-  }, 800);
-  guncelle();
-</script>
+    setInterval(guncelle, 1000);
+  </script>
+</body>
+</html>
